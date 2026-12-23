@@ -1,567 +1,583 @@
 ---
+/**
+ * Hub home: rampupskateboarding.com.
+ *
+ * Section order and copy come from Christine and Mike's "Ramp Up Movement Site
+ * Plan" (November 2026). See "Hub home" in docs/kb/pages.md for what is decided
+ * and what is still a draft.
+ *
+ * NOT READY TO LAUNCH while any <DraftTag> is on the page. Each one marks copy
+ * or a number that still needs a yes. Delete the tag once it is confirmed.
+ *
+ * The Lancaster home page lives at src/pages/lancaster/index.astro.
+ */
 import { Image } from "astro:assets";
 
 import BaseLayout from "../layouts/BaseLayout.astro";
-import PlyStripe from "../components/PlyStripe.astro";
-import PatternOverlay from "../components/PatternOverlay.astro";
-import WheelDot from "../components/WheelDot.astro";
-import StepCard from "../components/StepCard.astro";
-import ClinicRow from "../components/ClinicRow.astro";
-import TestimonialsSection from "../components/TestimonialsSection.astro";
-import PartnerGrid from "../components/PartnerGrid.astro";
-import VideoFeature from "../components/VideoFeature.astro";
+import CardCap from "../components/CardCap.astro";
+import DraftTag from "../components/DraftTag.astro";
 import EmailSignupBand from "../components/EmailSignupBand.astro";
+import PartnerGrid from "../components/PartnerGrid.astro";
+import PatternOverlay from "../components/PatternOverlay.astro";
+import PlyStripe from "../components/PlyStripe.astro";
+import StatBand from "../components/StatBand.astro";
+import TestimonialsSection from "../components/TestimonialsSection.astro";
 
-import { clinics } from "../data/clinics";
+import heroPhoto from "../assets/photos/ramp_up-54.jpg";
+import beliefPhoto from "../assets/photos/ramp_up-62.jpg";
+import homeBasePhoto from "../assets/photos/rootdown-54.jpg";
 
-import heroPhoto from "../assets/photos/hero-drop-in.jpg";
-import gearPhoto from "../assets/photos/radnor-44.jpg";
+/** Where every "Get the free course" button and link goes. */
+const courseHref = "/free-course";
 
-const steps = [
+const stats = [
+  { value: "1,000+", label: "kids on boards" },
+  { value: "3 years", label: "of teaching beginners" },
+  { value: "400+", label: "first drop-ins (rolling down a ramp)" },
+];
+
+const reasons = [
   {
-    number: 1,
-    title: "Bring a helmet",
+    title: "A proven pathway",
+    body: "A step-by-step plan from first push to first drop-in.",
     color: "var(--cyan)",
     texture: "dots" as const,
-    body: "Boards come out of the van, sized for every kid. You bring a helmet and closed-toe shoes. That's the whole list.",
+    // Steps going up
+    icon: "M4 20h5v-5h5v-5h5V5",
   },
   {
-    number: 2,
-    title: "Start with the wheels locked",
+    title: "Tested at scale",
+    body: "Hundreds of classes with schools, towns, and camps.",
     color: "var(--pink)",
     texture: "hatch" as const,
-    body: "Every kid's first minutes are on a board that can't roll away. Then we unlock it. Nobody gets moving before they're ready.",
+    // Check mark
+    icon: "M4 13l5 5L20 6",
   },
   {
-    number: 3,
-    title: "Roll away grinning",
+    title: "A culture of safety",
+    body: "Safe gear, small steps, and coaches who keep every kid rolling.",
     color: "var(--yellow)",
     texture: "arcs" as const,
-    body: "Small groups, sorted by age. Every kid leaves having done something they couldn't do an hour before.",
+    // Shield
+    icon: "M12 3l8 3v6c0 4.5-3.4 7.6-8 9-4.6-1.4-8-4.5-8-9V6z",
   },
 ];
 
-const pillars = [
-  // "lead" is load-bearing. Assistant coaches are not USSEA certified, and the
-  // ones under 18 do not carry the PA clearances. See docs/kb/operations.md.
-  { color: "var(--cyan)", label: "USSEA-certified, background-checked lead coaches" },
-  { color: "var(--pink)", label: "Small groups, grouped by age" },
-  { color: "var(--yellow)", label: "Helmets required, every single time" },
+const audiences = [
+  {
+    title: "Parents",
+    body: "Your kid wants to skate? You can teach them, even if you've never ridden a board. We'll help you pick the right gear and take your first steps together.",
+    color: "var(--green)",
+    texture: "checker" as const,
+    href: "/parent-resources",
+    cta: "Read the parent guides",
+  },
+  {
+    title: "Would-be coaches",
+    body: "Love skating? Turn it into a side hustle that gives back to your community. Our free beginner course is all you need to get started.",
+    color: "var(--cyan)",
+    texture: "hatch" as const,
+    href: courseHref,
+    cta: "Start with the free course",
+  },
+  {
+    title: "Schools, camps, and PE teachers",
+    body: "Ready to go the extra mile for your kids? See how other schools and camps made skating happen, from finding equipment grants to running their first class.",
+    color: "var(--pink)",
+    texture: "dots" as const,
+    href: courseHref,
+    cta: "Start with the free course",
+  },
 ];
 ---
 
 <BaseLayout
-  title="Youth Skateboarding Programs"
-  description="Never touched a board? Perfect. Free mobile skateboarding clinics for kids 5–14 across Greater Lancaster, PA. We bring the boards and the patient coaches. You bring a helmet."
+  title="Any kid can learn to skate"
+  description="Any kid can learn to skate. Anyone can learn to teach them. Get the free beginner skateboarding course from Ramp Up."
   ogImage={heroPhoto.src}
 >
-  {/* ------------------------------------------------------------- hero */}
+  {/* ---------------------------------------------------------------- hero */}
   <section class="hero on-dark">
     <Image
       src={heroPhoto}
-      alt="A coach helping a young skater drop in off a wooden ramp in a graffiti-covered indoor park"
+      alt="A coach in an orange shirt cheering on a girl in a pink helmet as she rolls past a line of kids on skateboards"
       widths={[720, 1280, 1920]}
       sizes="100vw"
       loading="eager"
       class="parallax-photo"
       data-parallax="0.5"
     />
-    {/*
-      No skatepark pattern here, unlike the Parent Resources and article
-      heroes. Over a busy photograph the tessellation fought the image and the
-      headline both; the gradient alone carries the text contrast.
-    */}
     <div class="hero-scrim" aria-hidden="true"></div>
 
-    <div class="hero-content">
-      <p class="location-pill">
-        <WheelDot color="var(--cyan)" size={22} />
-        <span>Greater Lancaster, PA &middot; Ages 5&ndash;14</span>
-      </p>
-
-      <h1>Never touched a board? Perfect.</h1>
-
-      <p class="hero-lede">
-        Most kids at our clinics have never stood on a skateboard before. We
-        bring the boards and the patient coaches. You bring a helmet.
-      </p>
-
-      <div class="hero-actions">
-        <a class="button button--primary" href="#join">Get clinic dates by email</a>
-        <a class="button button--ghost" href="#first-day">How a first clinic works</a>
+    <div class="container hero-inner">
+      <div class="hero-content">
+        <h1>
+          <span>Any kid can learn to skate.</span>
+          <span>Anyone can learn to teach them.</span>
+        </h1>
+        <p class="hero-lede">
+          In three years, one lead coach has brought over a thousand kids and
+          their families into skateboarding across southeast Pennsylvania. We
+          wrote down what we learned, and we're giving it away for free.
+        </p>
+        <a class="button button--primary" href={courseHref}>Get the free course</a>
       </div>
     </div>
 
     <PlyStripe variant="a" edge />
   </section>
 
-  {/* -------------------------------------------------- what a first day */}
-  <section class="section" id="first-day">
-    <div class="container">
-      <header class="section-head">
-        <h2>What a first day actually looks like</h2>
-        <p class="section-sub">
-          No experience needed, nothing to buy, and it costs nothing. Here is
-          the whole thing.
-        </p>
-      </header>
+  {/* --------------------------------------------------------- proof strip */}
+  <div class="proof">
+    <div class="draft-gutter">
+      <DraftTag>Mike to confirm the 1,000+ kids and 400+ drop-ins numbers.</DraftTag>
+    </div>
+    <StatBand stats={stats} tone="light" />
+    <PartnerGrid />
+  </div>
 
-      <div class="grid grid--3">
+  {/* ------------------------------------------------------ what we believe */}
+  <section class="section section--alt">
+    <div class="container belief">
+      <div class="belief-photo">
+        <Image
+          src={beliefPhoto}
+          alt="A boy in a yellow helmet crouching low on his skateboard to roll under a red limbo bar"
+          widths={[520, 900]}
+          sizes="(max-width: 860px) 100vw, 560px"
+        />
+      </div>
+      <div>
+        <p class="eyebrow">What we believe</p>
+        <h2>The next chapter of skateboarding</h2>
+        <p class="belief-body">
+          Skating has always been for the misfits, the creative kids, the ones
+          who fall down and get back up. That spirit isn't going anywhere.
+          What's changing is who gets to join in.
+        </p>
+        <p class="belief-body">
+          Today more families than ever want what skaters have always known:
+          friends, freedom, and the guts to try hard things. We're helping write
+          what comes next.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  {/* -------------------------------------------------------- why it works */}
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Why it works</h2>
+      <div class="grid grid--3 even">
         {
-          steps.map((step) => (
-            <StepCard
-              number={step.number}
-              title={step.title}
-              color={step.color}
-              texture={step.texture}
-            >
-              {step.body}
-            </StepCard>
+          reasons.map((reason) => (
+            <div class="card reason">
+              <CardCap color={reason.color} texture={reason.texture}>
+                <span class="badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d={reason.icon} />
+                  </svg>
+                </span>
+              </CardCap>
+              <h3>{reason.title}</h3>
+              <p>{reason.body}</p>
+            </div>
           ))
         }
       </div>
     </div>
   </section>
 
-  {/* -------------------------------------------------------- gear callout */}
-  <section class="inset gear-section">
-    <div class="gear-card on-dark">
-      <Image
-        src={gearPhoto}
-        alt="A line of young skaters waiting their turn at a clinic"
-        widths={[720, 1280, 1920]}
-        sizes="(max-width: 1280px) 100vw, 1200px"
-        class="parallax-photo"
-        data-parallax="0.5"
-      />
-      <div class="gear-scrim" aria-hidden="true"></div>
+  {/* -------------------------------------------------------- testimonials */}
+  <div class="draft-gutter">
+    <DraftTag>
+      Stand-in reviews. Mike to pick three: a parent, a kid's progress, and a
+      partner.
+    </DraftTag>
+  </div>
+  <TestimonialsSection showReviewsLink={false} />
 
-      <div class="gear-content">
-        <p class="eyebrow">Boards included</p>
-        <h2>We bring the boards. Yours to borrow.</h2>
-        <p class="gear-body">
-          A board for every kid, sized to them, so there's nothing to buy before
-          you know your kid likes it. Bring a helmet. Pads are up to you, and we
-          strongly recommend wrist guards for kids over 100 pounds.
-        </p>
-        <a class="button button--primary button--sm" href="#join">
-          Get clinic dates by email
-        </a>
+  {/* -------------------------------------------------------- who it's for */}
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Who it's for</h2>
+      <DraftTag>
+        The school stories and grant tips on the third card don't exist on the
+        site yet.
+      </DraftTag>
+      <div class="grid grid--3 even">
+        {
+          audiences.map((audience) => (
+            <div class="card audience">
+              <CardCap color={audience.color} texture={audience.texture} height={44} bleed={30} />
+              <h3>{audience.title}</h3>
+              <p>{audience.body}</p>
+              <a class="link-underline" href={audience.href}>{audience.cta}</a>
+            </div>
+          ))
+        }
       </div>
-
-      <PlyStripe variant="a" edge />
     </div>
   </section>
 
-  {/* ------------------------------------------------------ philosophy band */}
-  <section class="inset">
-    <div class="block-dark on-dark philosophy">
+  {/* --------------------------------------------------------- free course */}
+  <section class="inset course">
+    <div class="block-dark on-dark course-block">
       <PatternOverlay
         pattern="tile"
         opacity={0.4}
         mask="radial-gradient(130% 100% at 100% 100%, #000 12%, transparent 68%)"
       />
-
-      <div class="philosophy-grid">
-        <div>
-          <p class="eyebrow">The Ramp Up experience</p>
-          <h2>Resilience, confidence, and creative expression</h2>
-          <p class="philosophy-body">
-            Our mobile format lets us meet communities where they are, and gives
-            kids the safest, most fun pathway into skateboarding. We're a local
-            family building something for kids, one clinic at a time.
-          </p>
-        </div>
-
-        <ul class="pillars">
-          {
-            pillars.map((pillar) => (
-              <li class="row-dark">
-                <WheelDot color={pillar.color} size={42} />
-                <span class="pillar-label">{pillar.label}</span>
-              </li>
-            ))
-          }
-        </ul>
+      <div class="course-inner">
+        <h2>Start free today</h2>
+        <p class="course-body">
+          Get our six-week beginner course, the same one we teach in every
+          class. Free, no catch.
+        </p>
+        <a class="button button--primary" href={courseHref}>Get the free course</a>
       </div>
     </div>
   </section>
 
-  {/* ---------------------------------------------------------- next clinics */}
-  <section class="section section--alt clinics">
-    {/*
-      Six decorative parallax shapes, clipped by the section's overflow.
-      Purely atmospheric. Aria-hidden and skipped under reduced motion.
-    */}
-    <div class="shapes" aria-hidden="true">
-      <div class="shape shape--1" data-parallax="0.5"></div>
-      <div class="shape shape--2" data-parallax="0.9"></div>
-      <div class="shape shape--3" data-parallax="0.35"></div>
-      <div class="shape shape--4" data-parallax="1.2"></div>
-      <div class="shape shape--5" data-parallax="0.7"></div>
-      <div class="shape shape--6" data-parallax="1.5"></div>
-    </div>
-
-    <div class="container clinics-inner">
-      <header class="clinics-head">
-        <h2>Next free clinics</h2>
-        <a class="link-underline" href="/programs/calendar">See all dates &amp; register</a>
-      </header>
-
-      <div class="clinic-list">
-        {clinics.map((clinic) => <ClinicRow clinic={clinic} />)}
+  {/* ----------------------------------------------------------- home base */}
+  <section class="inset home-base">
+    <div class="home-card on-dark">
+      <Image
+        src={homeBasePhoto}
+        alt="Kids in helmets holding skateboards and listening to a coach in an indoor space with painted walls"
+        widths={[720, 1280, 1920]}
+        sizes="(max-width: 1280px) 100vw, 1200px"
+        class="parallax-photo"
+        data-parallax="0.5"
+      />
+      <div class="home-scrim" aria-hidden="true"></div>
+      <div class="home-content">
+        <p class="eyebrow">Home base</p>
+        <h2>Where it all started</h2>
+        <p class="home-body">
+          Ramp Up was born in southeast Pennsylvania, and we still coach kids
+          there every week. Live nearby? Find a class near you.
+        </p>
+        <a class="button button--primary button--sm" href="/lancaster">
+          See classes in Lancaster, PA
+        </a>
       </div>
-
-      <p class="clinics-note">
-        Registration is handled by Sawyer. Pre-registration required, space is limited.
-      </p>
     </div>
   </section>
 
-  <TestimonialsSection />
-
-  <PartnerGrid />
-
-  {/*
-    Carried over from the old homepage. Heading and body are the client's
-    own copy. The player itself only loads once someone presses play.
-  */}
-  <VideoFeature
-    videoId="eaulmma259M"
-    videoTitle="Buzz About Ramp Up Skateboarding"
-    eyebrow="Listen in"
-    heading="Hear Coach Mike on the Buzz About Podcast"
-    body="Take a deep dive into Ramp Up: what we do, how it works, and where we're going."
+  {/* ------------------------------------------------------- stay in touch */}
+  <EmailSignupBand
+    heading="Stay in the loop"
+    body="Get skate tips, stories, and news on what's coming next."
+    buttonLabel="Join"
+    successMessage="You're on the list. Talk soon!"
   />
 
-  <EmailSignupBand />
+  <section class="container story">
+    <p>
+      Got a Ramp Up story? <a class="link-underline" href="/contact">Tell us</a>
+    </p>
+    <p class="follow">
+      <a class="link-underline" href="https://www.instagram.com/rampupskateboarding/">Instagram</a>
+      <a class="link-underline" href="https://www.facebook.com/rampupskate">Facebook</a>
+    </p>
+  </section>
 </BaseLayout>
 
 <style>
   /* ------------------------------------------------------------------ hero */
-  /* Height lives here, not on the photo. The photo is absolute and overscanned. */
   .hero {
     position: relative;
-    height: 700px;
+    min-height: 700px;
+    display: flex;
+    align-items: flex-end;
     background: var(--ink);
     overflow: hidden;
   }
 
-  /* Darkens left-to-right so the headline stays legible over the photo. */
   .hero-scrim {
     position: absolute;
     inset: 0;
     background: linear-gradient(
       90deg,
       rgba(35, 32, 30, 0.94) 0%,
-      rgba(35, 32, 30, 0.74) 46%,
-      rgba(35, 32, 30, 0.05) 82%
+      rgba(35, 32, 30, 0.78) 46%,
+      rgba(35, 32, 30, 0.1) 86%
     );
   }
 
-  .hero-content {
-    position: absolute;
-    left: max(var(--gutter), calc((100% - var(--max-width)) / 2 + var(--gutter)));
-    bottom: 76px;
-    width: min(680px, calc(100% - var(--gutter) * 2));
+  .hero-inner {
+    position: relative;
+    width: 100%;
+    padding-block: 72px 80px;
   }
 
-  .location-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    background: rgba(250, 250, 248, 0.12);
-    border: 1px solid rgba(250, 250, 248, 0.22);
-    border-radius: var(--r-pill);
-    padding: 8px 18px 8px 10px;
-    margin: 0 0 24px;
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--cream);
+  .hero-content {
+    max-width: 680px;
   }
 
   .hero h1 {
-    font-size: var(--step-hero);
+    font-size: clamp(2.375rem, 1.3rem + 4.7vw, 4.25rem);
     line-height: 1.02;
     margin: 0 0 22px;
     color: var(--paper);
   }
 
-  .hero-lede {
+  .hero h1 span {
+    display: block;
+  }
+
+  .hero h1 span + span {
+    margin-top: 0.18em;
+    color: var(--yellow);
+  }
+
+  .hero .hero-lede {
     font-size: clamp(1.0625rem, 1rem + 0.5vw, 1.3125rem);
     line-height: 1.55;
     margin: 0 0 34px;
-    max-width: 44ch;
+    max-width: 48ch;
     color: var(--cream-dim);
   }
 
-  .hero-actions {
-    display: flex;
-    gap: 14px;
-    align-items: center;
-    flex-wrap: wrap;
+  /* ----------------------------------------------------------------- proof */
+  .proof {
+    padding-top: 40px;
   }
 
-
-  @media (max-width: 900px) {
-    .hero {
-      height: 560px;
-    }
-
-    .hero-content {
-      bottom: 56px;
-    }
+  .proof :global(.stat-section) {
+    margin-bottom: 0;
   }
 
-  @media (max-width: 640px) {
-    .hero {
-      height: 520px;
-    }
-
-    /* The left-to-right scrim can't cover a narrow screen; go bottom-up. */
-    .hero-scrim {
-      background: linear-gradient(
-        0deg,
-        rgba(35, 32, 30, 0.95) 20%,
-        rgba(35, 32, 30, 0.7) 60%,
-        rgba(35, 32, 30, 0.25) 100%
-      );
-    }
-  }
-
-  /* -------------------------------------------------------- section heads */
-  .section-head {
-    text-align: center;
-    margin-bottom: 52px;
-  }
-
-  .section-head h2 {
+  /* --------------------------------------------------------------- shared */
+  .section-title {
     font-size: var(--step-h2-section);
-    margin: 0 0 12px;
+    text-align: center;
+    margin: 0 0 40px;
   }
 
-  .section-sub {
-    font-size: 18px;
-    color: var(--ink-70);
-    margin: 0 auto;
-    max-width: 52ch;
-  }
-
-  /* ------------------------------------------------------------ gear card */
-  .gear-section {
-    padding-bottom: var(--section-y);
-  }
-
-  .gear-card {
-    position: relative;
-    height: 560px;
-    border-radius: var(--r-photo);
-    overflow: hidden;
-  }
-
-  .gear-scrim {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      90deg,
-      rgba(35, 32, 30, 0.9) 0%,
-      rgba(35, 32, 30, 0.6) 42%,
-      rgba(35, 32, 30, 0) 72%
-    );
-  }
-
-  .gear-content {
-    position: absolute;
-    left: var(--gutter);
-    top: 50%;
-    transform: translateY(-50%);
-    width: min(520px, calc(100% - var(--gutter) * 2));
-    color: var(--paper);
-  }
-
-  .gear-content h2 {
-    font-size: clamp(1.75rem, 1.2rem + 2.4vw, 2.875rem);
-    margin: 0 0 18px;
-  }
-
-  .gear-body {
-    font-size: 19px;
-    line-height: 1.55;
-    color: var(--cream-dim);
-    margin: 0 0 28px;
-  }
-
-
-  @media (max-width: 640px) {
-    .gear-card {
-      height: 460px;
-    }
-
-    .gear-scrim {
-      background: linear-gradient(
-        0deg,
-        rgba(35, 32, 30, 0.94) 25%,
-        rgba(35, 32, 30, 0.7) 65%,
-        rgba(35, 32, 30, 0.3) 100%
-      );
-    }
-
-    .gear-content {
-      top: auto;
-      bottom: 42px;
-      transform: none;
-    }
-
-    .gear-body {
-      font-size: 17px;
+  /* Three across or one across. Two and a stray looks like a mistake. */
+  @media (max-width: 980px) {
+    .grid.even {
+      grid-template-columns: 1fr;
     }
   }
 
-  /* ----------------------------------------------------------- philosophy */
-  .philosophy {
-    margin-bottom: var(--section-y);
-  }
-
-  .philosophy-grid {
-    position: relative;
+  /* --------------------------------------------------------------- belief */
+  .belief {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 56px;
+    gap: 64px;
     align-items: center;
   }
 
-  .philosophy-grid h2 {
+  .belief-photo {
+    border-radius: var(--r-photo);
+    overflow: hidden;
+    aspect-ratio: 1;
+  }
+
+  .belief-photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .belief h2 {
     font-size: var(--step-h2-section);
     margin: 0 0 20px;
   }
 
-  .philosophy-body {
-    font-size: 18px;
-    margin: 0;
-  }
-
-  .pillars {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  .pillar-label {
-    font-size: 17px;
-    font-weight: 700;
+  .belief-body {
+    font-size: 19px;
+    color: var(--ink-70);
+    margin: 0 0 16px;
   }
 
   @media (max-width: 860px) {
-    .philosophy-grid {
+    .belief {
       grid-template-columns: 1fr;
-      gap: 34px;
+      gap: 32px;
+    }
+
+    .belief-photo {
+      aspect-ratio: 4 / 3;
     }
   }
 
-  /* -------------------------------------------------------------- clinics */
-  .clinics {
-    position: relative;
-    overflow: hidden;
+  /* --------------------------------------------------------------- reasons */
+  .reason {
+    padding: 0 34px 38px;
+    text-align: center;
   }
 
-  .clinics-inner {
-    position: relative;
-  }
-
-  .shape {
+  .badge {
     position: absolute;
-    will-change: transform;
-  }
-
-  .shape--1 {
-    top: -110px;
-    right: -90px;
-    width: 440px;
-    height: 440px;
+    left: 50%;
+    bottom: -38px;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 80px;
     border-radius: 50%;
-    background: var(--cyan);
-    opacity: 0.24;
+    background: var(--white);
+    display: grid;
+    place-items: center;
   }
 
-  .shape--2 {
-    top: 90px;
-    right: 300px;
-    width: 210px;
-    height: 210px;
-    background: var(--pink);
-    opacity: 0.2;
-    clip-path: polygon(0 100%, 100% 100%, 100% 0);
+  .badge svg {
+    width: 42px;
+    height: 42px;
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 
-  .shape--3 {
-    bottom: -140px;
-    left: -80px;
-    width: 380px;
-    height: 380px;
-    border-radius: 50%;
-    border: 34px solid var(--green);
-    opacity: 0.18;
+  .reason h3 {
+    font-size: var(--step-h3);
+    margin: 54px 0 10px;
   }
 
-  .shape--4 {
-    top: 320px;
-    left: 300px;
-    width: 150px;
-    height: 150px;
-    border-radius: 50%;
-    background: var(--yellow);
-    opacity: 0.22;
-  }
-
-  .shape--5 {
-    bottom: 60px;
-    right: 90px;
-    width: 260px;
-    height: 130px;
-    border-top-left-radius: 260px;
-    border-top-right-radius: 260px;
-    background: var(--gold);
-    opacity: 0.16;
-  }
-
-  .shape--6 {
-    top: 40px;
-    left: 120px;
-    width: 90px;
-    height: 90px;
-    border-radius: 50%;
-    border: 18px solid var(--pink);
-    opacity: 0.22;
-  }
-
-  .clinics-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 20px;
-    margin-bottom: 34px;
-    flex-wrap: wrap;
-  }
-
-  .clinics-head h2 {
-    font-size: var(--step-h2-section);
+  .reason p,
+  .audience p {
+    font-size: 17px;
+    color: var(--ink-70);
     margin: 0;
   }
 
-  .clinic-list {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
+  .draft-gutter {
+    padding-inline: var(--gutter);
   }
 
-  .clinics-note {
-    font-size: 15px;
-    color: var(--ink-50);
-    margin: 22px 0 0;
+  /* -------------------------------------------------------------- audience */
+  .audience {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0 30px 34px;
+  }
+
+  .audience :global(.cap) {
+    align-self: stretch;
+  }
+
+  .audience h3 {
+    font-size: var(--step-h3);
+    margin: 26px 0 10px;
+  }
+
+  .audience p {
+    margin-bottom: 22px;
+  }
+
+  .audience .link-underline {
+    margin-top: auto;
+  }
+
+  /* ---------------------------------------------------------------- course */
+  .course {
+    margin-bottom: var(--section-y);
+  }
+
+  .course-block {
+    text-align: center;
+  }
+
+  .course-inner {
+    position: relative;
+  }
+
+  .course h2 {
+    font-size: var(--step-h2);
+    margin: 0 0 14px;
+  }
+
+  .course .course-body {
+    font-size: 20px;
+    color: var(--cream-dim);
+    margin: 0 auto 32px;
+    max-width: 44ch;
+  }
+
+  /* ------------------------------------------------------------- home base */
+  .home-base {
+    margin-bottom: var(--section-y);
+  }
+
+  .home-card {
+    position: relative;
+    min-height: 500px;
+    display: flex;
+    align-items: center;
+    border-radius: var(--r-photo);
+    overflow: hidden;
+  }
+
+  .home-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      rgba(35, 32, 30, 0.92) 0%,
+      rgba(35, 32, 30, 0.7) 46%,
+      rgba(35, 32, 30, 0.05) 84%
+    );
+  }
+
+  .home-content {
+    position: relative;
+    max-width: 600px;
+    padding: 48px var(--gutter);
+  }
+
+  .home-content h2 {
+    font-size: var(--step-h2-section);
+    color: var(--paper);
+    margin: 0 0 16px;
+  }
+
+  .home-content .home-body {
+    font-size: 19px;
+    color: var(--cream-dim);
+    margin: 0 0 28px;
+  }
+
+  /* ----------------------------------------------------------------- story */
+  .story {
+    text-align: center;
+    padding-bottom: var(--section-y);
+  }
+
+  .story p {
+    font-size: 18px;
+    margin: 0 0 18px;
+  }
+
+  .follow {
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+  }
+
+  /* The left-to-right scrims can't cover a narrow screen; go bottom-up. */
+  @media (max-width: 640px) {
+    .hero {
+      min-height: 620px;
+    }
+
+    .hero-scrim,
+    .home-scrim {
+      background: linear-gradient(
+        0deg,
+        rgba(35, 32, 30, 0.95) 30%,
+        rgba(35, 32, 30, 0.78) 75%,
+        rgba(35, 32, 30, 0.45) 100%
+      );
+    }
+
+    .home-card {
+      align-items: flex-end;
+    }
   }
 </style>

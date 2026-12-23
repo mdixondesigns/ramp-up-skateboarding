@@ -87,6 +87,16 @@ goal is that kids end up ready to enjoy a real skatepark safely.
 
 ## Where this is going
 
+> **Update, November 2026 (Christine):** Ramp Up is becoming a brand and
+> culture hub. Teaching other people to do what Ramp Up does (path 3 below) is
+> now **public** and can be stated on the site. Christine confirmed this on
+> 2026-11-11. This replaces "Paths 2 and 3 stay off the site entirely" for
+> path 3. Path 2 (a brick-and-mortar space) is still internal. The curriculum
+> and playbook will be shared through a course space at
+> `coach.rampupskateboarding.com`, starting with invited reviewers. Lancaster
+> programs continue in maintenance mode. See `pages.md` for the site
+> structure.
+
 ### Three paths, internal
 
 Ramp Up sees three possible futures. These are **options under consideration,

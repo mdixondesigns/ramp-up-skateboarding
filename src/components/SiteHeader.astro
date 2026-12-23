@@ -5,7 +5,7 @@ import { getHeaderNav } from "../data/navigation";
 
 const navItems = await getHeaderNav();
 
-// Mark the active section from the current URL so /programs/calendar still
+// Mark the active section from the current URL so /lancaster/programs/calendar still
 // highlights "Programs".
 const path = Astro.url.pathname;
 const isActive = (href: string) =>
@@ -117,7 +117,7 @@ const menuId = (href: string) => `nav-menu-${href.replace(/\W+/g, "-").replace(/
     <a
       href="/#join"
       class="header-cta"
-      aria-label="Roll with us, get free clinic dates by email"
+      aria-label="Roll with us, join our email list"
     >
       Roll with us
     </a>

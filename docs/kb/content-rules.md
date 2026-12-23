@@ -29,7 +29,7 @@ believed it showed up without a helmet.
 | **Level 3** | Exists in theory, has never been run. |
 | **Invite-only skate clubs** | A plan, not a program. Never run. |
 | **Birthday parties and private group events** | Deliberately off the site for now. No permanent space makes them hard to coordinate. |
-| **Anything about under-5s or tot sessions** | Ramp Up is not catering to that age group. The site's range is 5 to 14, full stop. Do not mention younger ages even though private sessions for them exist. |
+| **Anything about under-5s or tot sessions** | Ramp Up is not catering to that age group. The site's range is 5 to 14, full stop. Do not mention younger ages even though private sessions for them exist. This rule is for the parent-facing site. The private coaching playbook may cover under-5s (Christine, 2026-11-11). |
 | **The bracelet / belt progression system** | Considered and set aside. Does not exist. |
 | **Nonprofit or charity framing** | Ramp Up is a for-profit business. See `business.md`. |
 | **Dollar figures in the giving breakdown** | The chart on `/about/philosophy` stays empty until there are real numbers. A wrong dollar amount reads as a fact, not a placeholder. |
@@ -43,8 +43,8 @@ believed it showed up without a helmet.
 
 - **Foundations and Intermediate are the public names.** Not "level 1" and
   "level 2."
-- **Three program pages:** `/programs` (the live list, edited each season),
-  `/programs/foundations` and `/programs/intermediate` (evergreen).
+- **Three program pages:** `/lancaster/programs` (the live list, edited each season),
+  `/lancaster/programs/foundations` and `/lancaster/programs/intermediate` (evergreen).
 - **Exact price per listing**, never a general range.
 - **Service area is the Lancaster, PA area only** for now.
 - **Do not promise all six Foundations days on a 4-week program.** The first
@@ -64,8 +64,10 @@ pages are touched:
 - "[What the host provides]" and similar on
   `/get-involved/partner-with-ramp-up`
 - A placeholder Google reviews URL in the testimonials band
-- `site: 'https://rampupskate.com'` in `astro.config.mjs` is unconfirmed and
-  drives every canonical URL
+- ~~`site:` in `astro.config.mjs` unconfirmed~~ Confirmed:
+  `https://rampupskateboarding.com`
+- Draft tags on the hub home page `/`, on copy and numbers that need a yes. The
+  hub is not live yet; Squarespace still serves the domain
 - `src/data/partners.ts` renders 5 of the 7 partners in `business.md`. Boys and
   Girls Club of Lancaster is missing and needs a logo; Lancaster City needs a PNG
 

@@ -68,4 +68,30 @@ All answered, in `team.md`. Both "[Answer]" placeholders on
 - The live Google Business reviews URL
 - Waiver, clinic day checklist, and beginner gear list PDFs
 - Lancaster City partner logo as a PNG
-- Confirmation that `rampupskate.com` is the production domain
+- ~~Confirmation of the production domain~~ Answered: the website is
+  `rampupskateboarding.com`. `rampupskate.com` is email only. The domain is
+  registered through Squarespace and currently serves the old Squarespace
+  site, which this site replaces at launch. Only pages need to carry over.
+
+## Restructure (November 2026)
+
+- ~~Whether path 3 can be public~~ Answered: yes. See `business.md`.
+- Hosting: staying on Vercel. Christine is keeping the Hobby plan until
+  there is something to sell (2026-11-14). Vercel's terms limit Hobby to
+  non-commercial use, and a site promoting a for-profit business's paid
+  programs likely counts as commercial. Revisit before the hub replaces
+  Squarespace.
+- ~~How the course space is locked~~ Decided: open signup (email magic
+  link or Google), which creates an account with at least one free module.
+  Future modules are purchased. Not built yet. See `pages.md`.
+- ~~The list of live Squarespace URLs~~ Crawled on 2026-11-11 and mapped in
+  `vercel.json`. `/opt-in` and `/opt-in-2` ("Vendor -
+  Newsletter") go to the hub signup. Vendors do not need their own signup
+  (Christine, 2026-11-11).
+- Whether hub, free course, and Lancaster clinic subscribers should be kept as
+  separate groups in Sawyer. Right now every form posts to one MailerLite group.
+- Whether the Sawyer Marketing Suite add-on is turned on, and whether its forms
+  can be styled to match the site.
+- What the coach site is for now that the free course goes out by email. See
+  "Free course" in `pages.md`.
+- A name for the course app's space.

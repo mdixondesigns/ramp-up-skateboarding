@@ -3,7 +3,118 @@
 What each page is for, who lands on it, and which components carry it. Read
 this before writing or restructuring a page.
 
-## The funnel
+## Site structure (November 2026)
+
+Decided by Christine in November 2026. Ramp Up is now a **brand and culture
+hub**, not a local programs funnel. The hub is about beginner-first
+skateboarding for kids and families, inclusivity, safety, and wellness and
+mental health, and about teaching other people to do what Ramp Up does.
+
+| Space | Address | Audience | Status |
+| :--- | :--- | :--- | :--- |
+| Hub | `rampupskateboarding.com` | Anyone, anywhere | Home page built with draft copy. Not live. |
+| Lancaster | `rampupskateboarding.com/lancaster/` | Lancaster-area parents | Maintenance mode |
+| Course space | `coach.rampupskateboarding.com` | People running sessions, on their phones | Planned. Hosted by Ramp Up, not a third-party platform (Christine, 2026-11-11). Starts with invited reviewers. |
+
+- **Hub pages:** Home `/`, About, Parent Resources, Updates `/updates`
+  (organization-wide "where Ramp Up is going" posts, not day-to-day local
+  news), Get Involved, Contact.
+- **Lancaster pages:** `/lancaster` (the old home page) and everything in
+  `/lancaster/programs/`. They keep running for income and coaching practice,
+  and as a source of stories for the hub. Little effort goes into them.
+- `lancaster.rampupskateboarding.com` is a forwarding address for flyers. It
+  redirects to `/lancaster/` (set up in `vercel.json`). A path was chosen over
+  a real subdomain because it carries the hub's search authority and needs one
+  codebase.
+- **Course space:** self-hosted at `coach.rampupskateboarding.com` (renamed
+  from `learn.` on 2026-11-14, because it will also hold a module on the
+  business side of coaching). **Access (Christine, 2026-11-14):** anyone can
+  sign up with their email or Google. Signing up creates an account on the
+  coach site and unlocks the free module, **Foundations** (the 6-week beginner
+  program, with the activities and coach tips it uses). Paid later: the full
+  activities and coach tips library, a 6-week Intermediate course, Start
+  Your Program, a module on the business of coaching, and special modules
+  for adults, tots, and schools. Until there is something to
+  sell, every account sees everything. New accounts join the MailerLite
+  coaches group automatically. Decided
+  by Christine on 2026-11-11, replacing the earlier "defer, probably a hosted
+  platform" plan. The curriculum is the product, so it does **not** go in this
+  public repository. It lives in the private repo
+  `mdixondesigns/ramp-up-lessons`, hosted on Vercel as its own project, separate
+  from the main site's project. It stays locked to invited reviewers while
+  Christine and Mike review and refine it (Christine, 2026-11-11). Its Free
+  First Class Kit signup will use a separate MailerLite group for coaches and
+  program-starters, not the clinic list.
+- **The funnel below describes the Lancaster pages.** The hub home has its own
+  section, next.
+
+## Hub home `/`
+
+Built in December 2026 from Christine and Mike's "Ramp Up Movement Site Plan"
+(November 2026). This replaces the five-theme skeleton.
+
+**Feel.** Something is happening here, and I can be part of it.
+
+**Ask.** Get the free course (the 6-week beginner course).
+
+| Order | Section | Copy status |
+| :--- | :--- | :--- |
+| 1 | Hero | Headline decided. Subline is a draft. |
+| 2 | Proof strip, then partner logos | Draft. Mike to confirm 1,000+ kids and 400+ first drop-ins. |
+| 3 | What we believe | Draft |
+| 4 | Why it works | Decided |
+| 5 | Testimonials | Stand-ins. Mike to pick a parent, a kid's progress, and a partner. |
+| 6 | Who it's for | Section approved. Card copy is a draft. |
+| 7 | Free course callout | Draft. No waitlist teaser on this page. |
+| 8 | Home base, links to `/lancaster` | Draft |
+| 9 | Stay in the loop signup, share your story | Draft |
+
+**Before launch:**
+
+- Clear every `DraftTag` on the page.
+- The signup posts to the same MailerLite group as the Lancaster clinic list.
+  See `open-questions.md`.
+- "Tell us" goes to `/contact` until there is a story form.
+- Schools card: the school case studies and grant tips are not written yet.
+
+## Free course `/free-course`
+
+Built in December 2026 from the same site plan. Not in the menu yet. The hub
+home links to it.
+
+**Reader.** Someone who might teach kids to skate. The favorite: skated as a
+kid, now works at a desk, wants to get outside and give back.
+
+**Job.** Get the email. The free course is a token of good faith. Keep course
+details light: one line per week, no sample lesson, no equipment list. (The site
+plan cut the week-by-week. It came back as a short preview in December 2026.)
+
+**Order.** Hook with video and signup, sound familiar, see skating the way we
+do, reviews, meet Coach Mike, what I wish I'd had, the start is the risky part
+(safety), what you get, what's inside week by week, how it works, signup, is
+this for me, myths and FAQ, final signup.
+
+**Signup, decided December 2026.** First name and email, and the playbook is
+delivered automatically by email. Nothing beyond that is required, so no account.
+This replaces the November plan where the free course was unlocked by an account
+on the coach site. Two optional questions ask who they are and what they want to
+do. The wording of both is [proposed].
+
+**Status.** The headline is decided. All other copy is a draft.
+
+**Before launch:**
+
+- Clear every `DraftTag` on the page.
+- Build the form and the automatic email in Sawyer, then connect the page.
+  Signing up does not send the playbook yet.
+- Settle the name. The copy says both "course" and "playbook."
+- Mike to decide whether any first-year money figures are public. None are on
+  the page or in this repo.
+- Confirm the March 1 date.
+- Check the injury number against its source. See "The first week" in
+  `operations.md`.
+
+## The funnel (Lancaster)
 
 A real sequence. Each page belongs to one rung and should ask for that rung's
 next step, not a bigger one.
@@ -21,7 +132,7 @@ lever available, and it costs one paragraph.
 
 ---
 
-## Home `/`
+## Lancaster home `/lancaster` (was the site home)
 
 **Reader.** A parent of a 5 to 14 year old who has never skated, arriving from
 Facebook, Google, or another parent at pickup. Deciding in about eight seconds
@@ -41,7 +152,7 @@ VideoFeature, EmailSignupBand, StatBand.
 
 ---
 
-## Programs index `/programs`
+## Programs index `/lancaster/programs`
 
 **Reader.** A parent who knows Ramp Up exists and wants to pick the right
 thing. Comparison shopping against soccer, swim lessons, and doing nothing.
@@ -56,7 +167,7 @@ instead of presenting four equal doors.
 
 ---
 
-## Foundations `/programs/foundations`
+## Foundations `/lancaster/programs/foundations`
 
 **Reader.** A parent whose kid did a free clinic and came home glowing. They
 have decided to spend money and want to know it is worth it.
@@ -73,7 +184,7 @@ TestimonialsSection, SawyerEmbed, EmailSignupBand.
 
 ---
 
-## Intermediate `/programs/intermediate`
+## Intermediate `/lancaster/programs/intermediate`
 
 **Reader.** A parent moving up from Foundations, who will be asked to commit
 for multiple seasons.
@@ -88,7 +199,7 @@ six, both are normal." Then the buying guide, framed as a musical instrument.
 
 ---
 
-## Free Clinics `/programs/free-clinics`
+## Free Clinics `/lancaster/programs/free-clinics`
 
 **Reader.** A parent one click from registering. **The highest-intent page on
 the site.**
@@ -104,7 +215,7 @@ EmailSignupBand.
 
 ---
 
-## Calendar `/programs/calendar`
+## Calendar `/lancaster/programs/calendar`
 
 **Reader.** Someone checking whether Ramp Up comes anywhere near them, and when.
 
@@ -118,7 +229,7 @@ a partnership lead wearing a parent costume. Capture their town name.
 
 ---
 
-## Private Lessons `/programs/private-lessons`
+## Private Lessons `/lancaster/programs/private-lessons`
 
 **Reader.** A parent with a specific reason a group will not work. Usually an
 anxious kid, or one progressing faster than their group.
@@ -233,8 +344,8 @@ small content failure worth noticing.
 
 ---
 
-## Note on `/programs/seasonal-sessions`
+## Note on `/lancaster/programs/seasonal-sessions`
 
 This page predates the Foundations and Intermediate split. Decide whether it
-redirects to `/programs` or is removed outright. Do not leave all three live,
+redirects to `/lancaster/programs` or is removed outright. Do not leave all three live,
 since they compete for the same search terms and the same reader.

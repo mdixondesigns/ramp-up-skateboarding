@@ -1,0 +1,211 @@
+---
+/**
+ * The email signup form on its own. EmailSignupBand wraps it in the yellow
+ * block; the free course page also uses it bare.
+ */
+export interface SignupQuestion {
+  /** The field name the answer is sent under. */
+  name: string;
+  /** Shown as the first, empty choice. */
+  label: string;
+  options: string[];
+}
+
+interface Props {
+  /** Unique on the page. Names the field ids and the hidden iframe. */
+  id: string;
+  buttonLabel?: string;
+  /** Shown in place of the form once someone signs up. */
+  successMessage?: string;
+  /** Ask for a first name as well as an email. */
+  askName?: boolean;
+  /** Optional dropdown questions. Nobody has to answer them to sign up. */
+  questions?: SignupQuestion[];
+}
+
+const {
+  id,
+  buttonLabel = "Sign up",
+  successMessage = "You're on the list. We'll email you as soon as the next dates go up.",
+  askName = false,
+  questions = [],
+} = Astro.props;
+---
+
+<div class="signup-wrap">
+  {/*
+    Posts straight to MailerLite. The target is a hidden iframe rather than a
+    new tab, so the subscriber is added for real while the page keeps its own
+    success state and its own styling. Field names are MailerLite's and must
+    not be renamed. The account and form ids are public embed identifiers,
+    not secrets.
+
+    Known limitation: an iframe post is fire-and-forget, so we cannot read
+    MailerLite's response. A rejected address still shows the success state.
+  */}
+  <iframe name={`${id}-ml-sink`} class="visually-hidden" tabindex="-1" title="" aria-hidden="true"
+  ></iframe>
+
+  <form
+    class:list={["signup", { "signup--stacked": askName }]}
+    data-signup
+    novalidate
+    method="post"
+    action="https://assets.mailerlite.com/jsonp/410130/forms/85997053135554229/subscribe"
+    target={`${id}-ml-sink`}
+  >
+    {
+      askName && (
+        <>
+          <label class="visually-hidden" for={`${id}-name`}>First name</label>
+          <input
+            id={`${id}-name`}
+            type="text"
+            name="fields[name]"
+            placeholder="First name"
+            autocomplete="given-name"
+          />
+        </>
+      )
+    }
+    <label class="visually-hidden" for={`${id}-email`}>Email address</label>
+    <input
+      id={`${id}-email`}
+      type="email"
+      name="fields[email]"
+      placeholder="you@email.com"
+      autocomplete="email"
+      required
+    />
+    {
+      questions.map((q) => (
+        <>
+          <label class="visually-hidden" for={`${id}-${q.name}`}>{q.label} (optional)</label>
+          <select id={`${id}-${q.name}`} name={`fields[${q.name}]`}>
+            <option value="">{q.label} (optional)</option>
+            {q.options.map((option) => <option>{option}</option>)}
+          </select>
+        </>
+      ))
+    }
+    <input type="hidden" name="ml-submit" value="1" />
+    <input type="hidden" name="anticsrf" value="true" />
+    <button type="submit">{buttonLabel}</button>
+  </form>
+
+  <p class="success" data-signup-success hidden role="status">
+    {successMessage}
+  </p>
+  <p class="error" data-signup-error hidden role="alert">
+    That doesn't look like an email address. Mind checking it?
+  </p>
+</div>
+
+<style>
+  .signup {
+    display: flex;
+    gap: 12px;
+    max-width: 580px;
+    margin: 0 auto;
+  }
+
+  .signup[hidden] {
+    display: none;
+  }
+
+  .signup--stacked {
+    flex-direction: column;
+    max-width: 440px;
+  }
+
+  .signup input,
+  .signup select {
+    flex: 1;
+    min-width: 0;
+    font-family: var(--font-body);
+    font-size: 17px;
+    padding: 19px 26px;
+    border: none;
+    border-radius: var(--r-pill);
+    background: var(--white);
+    color: var(--ink);
+  }
+
+  /* A native select, with our own arrow so it matches the inputs. */
+  .signup select {
+    appearance: none;
+    width: 100%;
+    padding-right: 48px;
+    text-overflow: ellipsis;
+    background: var(--white)
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%232e2a28' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+      no-repeat right 24px center / 12px;
+  }
+
+  .signup button {
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 17px;
+    padding: 19px 34px;
+    border: none;
+    border-radius: var(--r-pill);
+    background: var(--ink);
+    color: var(--paper);
+    cursor: pointer;
+    transition: background var(--dur) var(--ease);
+  }
+
+  .signup button:hover {
+    background: #413b38;
+  }
+
+  .success,
+  .error {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0 auto;
+    max-width: 580px;
+  }
+
+  .error {
+    font-weight: 600;
+    margin-top: 12px;
+  }
+
+  @media (max-width: 560px) {
+    .signup {
+      flex-direction: column;
+    }
+  }
+</style>
+
+<script>
+  /*
+   * Validate, then let the submit through. The form posts to MailerLite with a
+   * hidden iframe as its target, so the browser never navigates and we can show
+   * our own success state in place of the form.
+   */
+  for (const form of document.querySelectorAll<HTMLFormElement>("[data-signup]")) {
+    const wrap = form.parentElement;
+    const success = wrap?.querySelector<HTMLElement>("[data-signup-success]");
+    const error = wrap?.querySelector<HTMLElement>("[data-signup-error]");
+    const input = form.querySelector<HTMLInputElement>("input[type=email]");
+
+    form.addEventListener("submit", (event) => {
+      if (!input?.checkValidity() || !input.value.includes("@")) {
+        // Only block the submit when the address is obviously wrong.
+        event.preventDefault();
+        error?.removeAttribute("hidden");
+        input?.focus();
+        return;
+      }
+
+      // Valid: do NOT preventDefault. The post goes to the hidden iframe.
+      error?.setAttribute("hidden", "");
+      form.setAttribute("hidden", "");
+      success?.removeAttribute("hidden");
+    });
+
+    input?.addEventListener("input", () => error?.setAttribute("hidden", ""));
+  }
+</script>

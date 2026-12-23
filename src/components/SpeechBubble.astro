@@ -1,0 +1,50 @@
+---
+/** A quote in a speech bubble. Quote marks are added for you. */
+interface Props {
+  author?: string;
+  /** Bubble color. A light one: the text is always ink. */
+  color?: string;
+}
+
+const { author, color = "var(--white)" } = Astro.props;
+---
+
+<figure style={`--bubble: ${color};`}>
+  <blockquote>&ldquo;<slot />&rdquo;</blockquote>
+  {author && <figcaption>{author}</figcaption>}
+</figure>
+
+<style>
+  figure {
+    margin: 0;
+  }
+
+  blockquote {
+    position: relative;
+    margin: 0 0 30px;
+    padding: 28px 30px;
+    border-radius: var(--r-card);
+    background: var(--bubble);
+    color: var(--ink);
+    font-size: 18px;
+    line-height: 1.55;
+  }
+
+  /* The tail. */
+  blockquote::after {
+    content: "";
+    position: absolute;
+    left: 38px;
+    top: calc(100% - 1px);
+    width: 30px;
+    height: 22px;
+    background: var(--bubble);
+    clip-path: polygon(0 0, 100% 0, 0 100%);
+  }
+
+  figcaption {
+    padding-left: 38px;
+    font-size: 16px;
+    font-weight: 700;
+  }
+</style>

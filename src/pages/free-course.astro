@@ -1,0 +1,839 @@
+---
+/**
+ * Free course landing page. Its only job is to get the email, so course details
+ * stop at one line per week.
+ *
+ * Copy is from Christine and Mike's "Ramp Up Movement Site Plan" (November
+ * 2026). See "Free course" in docs/kb/pages.md.
+ *
+ * NOT READY TO LAUNCH while any <DraftTag> is on the page.
+ */
+import { Image } from "astro:assets";
+
+import BaseLayout from "../layouts/BaseLayout.astro";
+import AccordionSection from "../components/AccordionSection.astro";
+import DraftTag from "../components/DraftTag.astro";
+import EmailSignupBand from "../components/EmailSignupBand.astro";
+import PatternOverlay from "../components/PatternOverlay.astro";
+import PlyStripe from "../components/PlyStripe.astro";
+import SignupForm, { type SignupQuestion } from "../components/SignupForm.astro";
+import SpeechBubble from "../components/SpeechBubble.astro";
+import StepCard from "../components/StepCard.astro";
+import WheelDot from "../components/WheelDot.astro";
+import { testimonials } from "../data/testimonials";
+
+import videoStandIn from "../assets/photos/radnor-44.jpg";
+import visionPhoto from "../assets/photos/radnor-11.jpg";
+
+/** Mike's video. Leave empty until it exists; a photo stands in for it. */
+const videoId = "";
+const videoTitle = "The skateboard coaching playbook I wish I'd had";
+
+const buttonLabel = "Send me the free playbook";
+const successMessage = "You're in! Keep an eye on your inbox.";
+
+// Optional. They tell us who is signing up and why.
+const questions: SignupQuestion[] = [
+  {
+    name: "who",
+    label: "I'm a...",
+    options: [
+      "Parent",
+      "Skater who wants to coach",
+      "Coach already",
+      "Teacher, school, or camp",
+      "Town or rec center",
+      "Skate shop",
+      "Something else",
+    ],
+  },
+  {
+    name: "goal",
+    label: "I want to...",
+    options: [
+      "Teach my own kid",
+      "Start classes in my town",
+      "Bring skating to my school or camp",
+      "Get better at coaching",
+      "Just take a look",
+    ],
+  },
+];
+
+// Stand-ins until Mike picks his favorites.
+const quotes = ["D. Fairchild", "J. Knaus", "V. Paluch"].map(
+  (author) => testimonials.find((t) => t.author === author)!
+);
+
+const included = [
+  "Six complete lessons, ready to run",
+  "Step-by-step guides for every activity in them",
+  "Coach tips built right into each lesson, right when you need them",
+];
+
+// Same six weeks as Foundations. See docs/kb/curriculum.md.
+const weeks = [
+  { title: "Get rolling", body: "Wheels locked at first. Then the first real push." },
+  { title: "Turning", body: "Two kinds of turns, learned through games." },
+  { title: "The drop-in", body: "Rolling down a small 12-inch ramp." },
+  { title: "Rails", body: "Riding straight over a beginner rail. No jumping needed." },
+  { title: "Getting air", body: "Off a small ramp, with all four wheels off the ground." },
+  { title: "Build your own skatepark", body: "Kids pick the pieces, build it, and skate it." },
+];
+
+const steps = [
+  {
+    title: "Sign up",
+    body: "Tell us your first name and your email.",
+    color: "var(--cyan)",
+    texture: "dots" as const,
+  },
+  {
+    title: "Get the playbook",
+    body: "It lands in your inbox. All six lessons, ready when you are.",
+    color: "var(--pink)",
+    texture: "hatch" as const,
+  },
+  {
+    title: "Teach your first class",
+    body: "Start with your own kid, or a few from the neighborhood.",
+    color: "var(--yellow)",
+    texture: "arcs" as const,
+  },
+];
+
+const checklist = [
+  "You can ride, turn, and stop. No tricks needed.",
+  "You like working with kids.",
+  "You're comfortable talking with parents.",
+  "You have a few hours a week to give.",
+  "You want to give back to skating.",
+  "You believe in the impact skating can have on kids.",
+  "You know you've got untapped potential.",
+];
+
+const myths = [
+  {
+    myth: "I'm not a good enough skater.",
+    truth: "You'll spend most of each class off your board, leading, not skating. If you can ride, turn, and stop, you're good.",
+  },
+  {
+    myth: "I need a skatepark.",
+    truth: "Nope. Basketball courts and quiet parking lots are actually better for beginners.",
+  },
+  {
+    myth: "I need lots of expensive equipment.",
+    truth: "You can get started for a few hundred dollars. The playbook shows you what's worth buying first.",
+  },
+];
+
+const faqs = [
+  { question: "Is it really free?", answer: "Yes. No catch, no credit card." },
+  {
+    question: "Can I use it just with my own kid?",
+    answer: "Absolutely. Lots of parents do.",
+  },
+  {
+    question: "What ages is it for?",
+    answer: "It's built for kids around 5 to 9, but the basics work for any beginner.",
+  },
+  { question: "How do I get it?", answer: "Sign up, and it lands in your inbox." },
+  {
+    question: "What's coming next?",
+    answer: "More courses and live workshops are on the way. Sign up and you'll be the first to hear.",
+  },
+];
+---
+
+<BaseLayout
+  title="Free skateboard coaching playbook"
+  description="Anyone can teach kids to skate. Get Ramp Up's six-week beginner course for free."
+  ogImage={videoStandIn.src}
+>
+  {/* ------------------------------------------------------------- 1. hook */}
+  <section class="hook on-dark">
+    <PatternOverlay
+      pattern="tile"
+      opacity={0.3}
+      mask="radial-gradient(120% 100% at 100% 0%, #000 8%, transparent 60%)"
+    />
+    <div class="container hook-inner">
+      <h1>
+        <span>Anyone can teach kids to skate.</span>
+        <span>Grab the free playbook.</span>
+      </h1>
+
+      <div class="hook-grid">
+        {
+          videoId ? (
+            <div class="video">
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${videoId}`}
+                title={videoTitle}
+                allow="encrypted-media; picture-in-picture; fullscreen"
+                allowfullscreen
+              />
+            </div>
+          ) : (
+            <div class="video">
+              <Image
+                src={videoStandIn}
+                alt="A coach guiding a young skater by the hand toward a small green ramp"
+                widths={[640, 1000]}
+                sizes="(max-width: 980px) 100vw, 680px"
+                loading="eager"
+              />
+              <div class="stand-in-note">
+                <DraftTag>Mike's video goes here: "{videoTitle}."</DraftTag>
+              </div>
+            </div>
+          )
+        }
+
+        <div class="hook-form" id="signup">
+          <h2>Get it free</h2>
+          <SignupForm id="course-top" askName questions={questions} buttonLabel={buttonLabel} successMessage={successMessage} />
+          <p class="fine-print">No spam. Unsubscribe anytime.</p>
+        </div>
+      </div>
+    </div>
+    <PlyStripe variant="a" edge />
+  </section>
+
+  <div class="draft-gutter">
+    <DraftTag>
+      The form isn't hooked up to Sawyer yet, so the playbook doesn't send and
+      the two optional answers may not be saved.
+    </DraftTag>
+  </div>
+
+  {/* ---------------------------------------------------------- 2. problem */}
+  <section class="section">
+    <div class="container narrow">
+      <h2>Sound familiar?</h2>
+      <p>
+        You used to skate all the time. Now you're at a desk all day, jumping
+        from one Zoom call to the next.
+      </p>
+      <p>You miss being outside. You miss feeling part of something.</p>
+      <p>
+        And maybe you've thought about giving back to the skate scene, but you
+        don't know where to start.
+      </p>
+    </div>
+  </section>
+
+  {/* ----------------------------------------------------------- 3. vision */}
+  <section class="section section--alt">
+    <div class="container split">
+      <div class="photo">
+        <Image
+          src={visionPhoto}
+          alt="Four kids in helmets and pads standing with their skateboards and talking"
+          widths={[520, 900]}
+          sizes="(max-width: 860px) 100vw, 560px"
+        />
+      </div>
+      <div class="prose">
+        <h2>See skating the way we do</h2>
+        <p>
+          You don't have to rip to give back to skateboarding or help it grow.
+          Everyone has something to contribute.
+        </p>
+        <p>
+          At Ramp Up, this is how we give back: we make skating open to the next
+          generation. We give every kid a chance to try it, and we bring more
+          voices into the sport.
+        </p>
+        <p>
+          Along the way, we've become leaders and advocates for skating in our
+          own communities.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  {/* ------------------------------------------------------------ 4. proof */}
+  <section class="section proof band-bleed on-dark">
+    <div class="container">
+      <h2 class="centered">What families say</h2>
+      <DraftTag>Stand-in reviews. Waiting on Mike's favorites, including a partner.</DraftTag>
+      <div class="grid grid--3 even">
+        {quotes.map((q) => <SpeechBubble author={q.author}>{q.quote}</SpeechBubble>)}
+      </div>
+    </div>
+  </section>
+
+  {/* ------------------------------------------------- 5 and 6. Mike's story */}
+  <section class="section">
+    <div class="container narrow">
+      <DraftTag>Needs a photo of Mike, and his OK on the words in this section.</DraftTag>
+      <h2>Hi, I'm Coach Mike</h2>
+      <p>
+        I've skated on and off for about 20 years, and I'll be honest, I'm a
+        pretty casual skater. My real skill is teaching kids.
+      </p>
+      <p>
+        I spent five years teaching kids and teachers to code in Philly schools.
+        I've worked as a camp counselor, a karate instructor, and an adjunct
+        professor at Drexel. I also work full time and I'm a dad of two girls.
+        Ramp Up is how I bring all of that together.
+      </p>
+
+      <h2 class="second">What I wish I'd had</h2>
+      <p>
+        My first year, I spent a lot more than I made. I bought gear I didn't
+        need. I ran programs with no plan, and I lost money on them. I learned
+        everything the hard way, one mistake at a time.
+      </p>
+      <p>
+        This playbook is everything I wish someone had handed me on day one, so
+        you can skip straight to the good part.
+      </p>
+    </div>
+  </section>
+
+  {/* ----------------------------------------------------------- 7. safety */}
+  {/*
+    Wording matters here. The source says a third of injuries, not most, and
+    nobody has measured whether this course lowers them. See "The first week"
+    in docs/kb/operations.md before editing.
+  */}
+  <section class="section section--alt safety-section">
+    <div class="container">
+      <DraftTag>
+        Open the source link and check the number. Mike to confirm the two
+        stories in his words.
+      </DraftTag>
+      <div class="safety">
+        <div class="safety-stat">
+          <p class="big">1 in 3</p>
+          <p class="big-label">
+            skateboard injuries happen in the first week of learning.
+          </p>
+          <p class="source">
+            Source:{" "}
+            <a
+              class="link-underline"
+              href="https://www.healthychildren.org/English/safety-prevention/at-play/Pages/Skateboard-Safety.aspx"
+              target="_blank"
+              rel="noopener noreferrer">American Academy of Pediatrics</a
+            >
+          </p>
+        </div>
+        <div class="prose">
+          <h2>The start is the risky part</h2>
+          <p>
+            I see it all the time. A parent watches our first class, goes home,
+            and hops on a board with their kid. They show up to the second class
+            with an arm in a sling.
+          </p>
+          <p>
+            When you're new, what you think will happen and what the board does
+            are two different things. That gap is what hurts people. With time
+            you loosen up, find your balance, and learn how to fall. I've skated
+            on and off for 20 years and never broken a bone doing it.
+          </p>
+          <p>
+            So we built this course around that first hour. Helmets on. Wheels
+            locked, so the board can't roll away. Then one small step at a time.
+          </p>
+          <p>Skating always comes with some risk. A good start helps.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* ------------------------------------------------------------ 8. value */}
+  <section class="inset value">
+    <div class="block-dark on-dark">
+      <div class="value-grid">
+        <div>
+          <p class="eyebrow">What you get, free</p>
+          <ul class="included">
+            {
+              included.map((item, i) => (
+                <li class="row-dark">
+                  <WheelDot color={["var(--cyan)", "var(--pink)", "var(--yellow)"][i]} size={38} />
+                  <span>{item}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div>
+          <p class="eyebrow">What it cost us to figure out</p>
+          <p class="cost">
+            Three years, hundreds of classes, and a first year where I lost
+            money.
+          </p>
+          <p class="gift">My gift to you, and to skateboarding.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* ---------------------------------------------------- 9. what's inside */}
+  <section class="flush">
+    <div class="container">
+      <h2 class="centered">What's inside, week by week</h2>
+      <ol class="weeks">
+        {
+          weeks.map((week, i) => (
+            <li>
+              <span class="week-number" aria-hidden="true">{i + 1}</span>
+              <div>
+                <h3>{week.title}</h3>
+                <p>{week.body}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  {/* ---------------------------------------------------- 10. how it works */}
+  <section class="flush">
+    <div class="container">
+      <h2 class="centered">How it works</h2>
+      <div class="grid grid--3 even">
+        {
+          steps.map((step, i) => (
+            <StepCard number={i + 1} title={step.title} color={step.color} texture={step.texture}>
+              {step.body}
+            </StepCard>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  {/* -------------------------------------------------------- 11. signup 2 */}
+  <EmailSignupBand
+    id="course-middle"
+    heading="Ready to get rolling?"
+    body="Six weeks of beginner lessons, in your hands for free."
+    askName
+    questions={questions}
+    buttonLabel={buttonLabel}
+    successMessage={successMessage}
+  />
+
+  {/* ------------------------------------------------------------- 12. fit */}
+  <section class="flush fit">
+    <div class="container">
+      <h2 class="centered">Is this for me?</h2>
+      <p class="centered fit-sub">This playbook is for you if:</p>
+      <ul class="checklist">
+        {
+          checklist.map((item) => (
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 13l5 5L20 6" />
+              </svg>
+              <span>{item}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  {/* ------------------------------------------------ 13. myths, then FAQ */}
+  <section class="section section--alt">
+    <div class="container">
+      <h2 class="centered">Three things that stop people</h2>
+      <DraftTag>Mike to confirm "a few hundred dollars" to get started.</DraftTag>
+      <div class="grid grid--3 even">
+        {
+          myths.map((m) => (
+            <div class="card myth">
+              <h3>&ldquo;{m.myth}&rdquo;</h3>
+              <p>{m.truth}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <AccordionSection heading="Questions people ask" items={faqs} openFirst />
+
+  {/* ----------------------------------------------------------- 14. close */}
+  <div class="draft-gutter">
+    <DraftTag>Confirm the March 1 date below before this goes live.</DraftTag>
+  </div>
+  <EmailSignupBand
+    id="course-end"
+    heading="Your first class starts here"
+    body="Courses and live workshops are coming March 1, and seats are limited. Sign up and you'll be first in line."
+    askName
+    questions={questions}
+    buttonLabel={buttonLabel}
+    successMessage={successMessage}
+  />
+</BaseLayout>
+
+<style>
+  h2 {
+    font-size: var(--step-h2-section);
+    margin: 0 0 20px;
+  }
+
+  .centered {
+    text-align: center;
+  }
+
+  .draft-gutter {
+    padding: 32px var(--gutter) 0;
+  }
+
+  @media (max-width: 980px) {
+    .grid.even {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* ------------------------------------------------------------------ hook */
+  .hook {
+    position: relative;
+    background: var(--ink);
+    overflow: hidden;
+  }
+
+  .hook-inner {
+    position: relative;
+    padding-block: 64px 84px;
+  }
+
+  .hook h1 {
+    font-size: clamp(2.25rem, 1.3rem + 4.2vw, 4rem);
+    line-height: 1.04;
+    color: var(--paper);
+    text-align: center;
+    margin: 0 auto 44px;
+  }
+
+  .hook h1 span {
+    display: block;
+  }
+
+  .hook h1 span + span {
+    color: var(--yellow);
+  }
+
+  .hook-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 32px;
+    align-items: center;
+  }
+
+  .video {
+    position: relative;
+    border-radius: var(--r-photo);
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+  }
+
+  .video iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .video :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .stand-in-note {
+    position: absolute;
+    inset: auto 16px 0;
+  }
+
+  .hook-form {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: var(--yellow);
+    color: var(--ink);
+    border-radius: var(--r-photo);
+    padding: 32px 28px;
+    text-align: center;
+    scroll-margin-top: 110px;
+  }
+
+  .hook-form h2 {
+    margin-bottom: 18px;
+  }
+
+  .hook-form .fine-print {
+    font-size: 15px;
+    color: var(--ink);
+    margin: 14px 0 0;
+  }
+
+  @media (max-width: 980px) {
+    .hook-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* ----------------------------------------------------------------- prose */
+  .narrow {
+    max-width: calc(68ch + var(--gutter) * 2);
+  }
+
+  .narrow > p:not([class]),
+  .prose p {
+    font-size: 19px;
+    color: var(--ink-70);
+    margin: 0 0 16px;
+  }
+
+  .second {
+    margin-top: 52px;
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+
+  .photo {
+    border-radius: var(--r-photo);
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+  }
+
+  .photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media (max-width: 860px) {
+    .split {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+  }
+
+  .proof {
+    background: var(--ink-deep);
+  }
+
+  /* ---------------------------------------------------------------- safety */
+  .safety {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    gap: 64px;
+    align-items: center;
+  }
+
+  .safety-stat {
+    background: var(--cyan);
+    border-radius: var(--r-photo);
+    padding: 44px 36px;
+  }
+
+  .big {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(4rem, 2.6rem + 5vw, 6.5rem);
+    line-height: 0.95;
+    margin: 0 0 14px;
+  }
+
+  .big-label {
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.35;
+    margin: 0 0 24px;
+  }
+
+  .source {
+    font-size: 15px;
+    margin: 0;
+  }
+
+  .source .link-underline {
+    font-size: inherit;
+    border-color: var(--ink);
+  }
+
+  @media (max-width: 860px) {
+    .safety {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+  }
+
+  /* ----------------------------------------------------------------- weeks */
+  .weeks {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 36px 40px;
+    list-style: none;
+    margin: 36px 0 0;
+    padding: 0;
+  }
+
+  .weeks li {
+    display: flex;
+    gap: 18px;
+  }
+
+  .week-number {
+    flex: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--yellow);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 24px;
+  }
+
+  .weeks h3 {
+    font-size: 22px;
+    margin: 10px 0 6px;
+  }
+
+  .weeks p {
+    font-size: 17px;
+    color: var(--ink-70);
+    margin: 0;
+  }
+
+  @media (max-width: 980px) {
+    .weeks {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .weeks {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+  }
+
+  /* ----------------------------------------------------------------- value */
+  .value {
+    margin-block: var(--section-y);
+  }
+
+  .value-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+    align-items: center;
+  }
+
+  .included {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 17px;
+    font-weight: 700;
+  }
+
+  .value .cost {
+    font-size: 21px;
+    color: var(--cream-dim);
+    margin: 0 0 24px;
+  }
+
+  .value .gift {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--step-h2-sub);
+    line-height: 1.15;
+    color: var(--paper);
+    margin: 0;
+  }
+
+  @media (max-width: 860px) {
+    .value-grid {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+  }
+
+  /* ------------------------------------------------------------------- fit */
+  /* No top padding: the block above already ends with a section gap. */
+  .flush {
+    padding-bottom: var(--section-y);
+  }
+
+  .flush .grid {
+    margin-top: 36px;
+  }
+
+  .fit h2 {
+    margin-bottom: 8px;
+  }
+
+  .fit-sub {
+    font-size: 18px;
+    color: var(--ink-70);
+    margin: 0 0 32px;
+  }
+
+  .checklist {
+    display: grid;
+    gap: 18px;
+    max-width: 560px;
+    list-style: none;
+    margin: 0 auto;
+    padding: 0;
+    font-size: 19px;
+  }
+
+  .checklist li {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .checklist svg {
+    flex: none;
+    width: 30px;
+    height: 30px;
+    padding: 6px;
+    border-radius: 50%;
+    background: var(--green);
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 3.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* ----------------------------------------------------------------- myths */
+  .myth {
+    padding: 32px 30px;
+  }
+
+  .myth h3 {
+    font-size: var(--step-h3);
+    margin: 0 0 12px;
+  }
+
+  .myth p {
+    font-size: 17px;
+    color: var(--ink-70);
+    margin: 0;
+  }
+</style>
