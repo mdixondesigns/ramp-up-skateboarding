@@ -1,0 +1,29 @@
+---
+/**
+ * A visible "not confirmed yet" flag for pages that are still being reviewed.
+ * Unlike the old `.todo` boxes, it is meant to be seen, so the page can be
+ * checked in a preview. Remove every one before the page goes live.
+ */
+---
+
+<p class="draft-tag"><strong>Draft:</strong> <slot /></p>
+
+<style>
+  .draft-tag {
+    display: table;
+    max-width: 60ch;
+    margin: 0 auto 24px;
+    padding: 8px 16px;
+    border: 2px dashed var(--alert);
+    border-radius: 12px;
+    background: var(--white);
+    font-size: 14px;
+    line-height: 1.4;
+    text-align: left;
+  }
+
+  /* Beats `.on-dark p`, since the tag is always a white box. */
+  p.draft-tag.draft-tag {
+    color: var(--ink);
+  }
+</style>

@@ -7,12 +7,18 @@ interface Props {
   heading?: string;
   body?: string;
   id?: string;
+  /** Text on the submit button. */
+  buttonLabel?: string;
+  /** Shown in place of the form once someone signs up. */
+  successMessage?: string;
 }
 
 const {
   heading = "Join the movement",
   body = "Free clinic dates go out by email first, and they fill fast.",
   id = "join",
+  buttonLabel = "Sign up",
+  successMessage = "You're on the list. We'll email you as soon as the next dates go up.",
 } = Astro.props;
 ---
 
@@ -57,11 +63,11 @@ const {
       />
       <input type="hidden" name="ml-submit" value="1" />
       <input type="hidden" name="anticsrf" value="true" />
-      <button type="submit">Sign up</button>
+      <button type="submit">{buttonLabel}</button>
     </form>
 
     <p class="success" data-signup-success hidden role="status">
-      You're on the list. We'll email you as soon as the next dates go up.
+      {successMessage}
     </p>
     <p class="error" data-signup-error hidden role="alert">
       That doesn't look like an email address. Mind checking it?

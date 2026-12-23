@@ -2,109 +2,591 @@
 /**
  * Hub home: rampupskateboarding.com.
  *
- * STRUCTURE ONLY. Every [bracketed] line is a placeholder for copy that has
- * not been written yet. Do not launch with brackets showing.
+ * Section order and copy come from Christine and Mike's "Ramp Up Movement Site
+ * Plan" (November 2026). See "Hub home" in docs/kb/pages.md for what is decided
+ * and what is still a draft.
  *
- * The five themes below are the ones Christine named when the site was
- * restructured into a hub (see docs/kb/pages.md). Their descriptions are
- * still to be written.
+ * NOT READY TO LAUNCH while any <DraftTag> is on the page. Each one marks copy
+ * or a number that still needs a yes. Delete the tag once it is confirmed.
  *
- * The old home page, which was all about Lancaster free clinics, now lives at
- * src/pages/lancaster/index.astro.
+ * The Lancaster home page lives at src/pages/lancaster/index.astro.
  */
-import BaseLayout from "../layouts/BaseLayout.astro";
-import EmailSignupBand from "../components/EmailSignupBand.astro";
+import { Image } from "astro:assets";
 
-const themes = [
-  "Beginners first",
-  "Kids and families",
-  "Inclusivity",
-  "Safety",
-  "Wellness and mental health",
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CardCap from "../components/CardCap.astro";
+import DraftTag from "../components/DraftTag.astro";
+import EmailSignupBand from "../components/EmailSignupBand.astro";
+import PartnerGrid from "../components/PartnerGrid.astro";
+import PatternOverlay from "../components/PatternOverlay.astro";
+import PlyStripe from "../components/PlyStripe.astro";
+import StatBand from "../components/StatBand.astro";
+import TestimonialsSection from "../components/TestimonialsSection.astro";
+
+import heroPhoto from "../assets/photos/ramp_up-54.jpg";
+import beliefPhoto from "../assets/photos/ramp_up-62.jpg";
+import homeBasePhoto from "../assets/photos/rootdown-54.jpg";
+
+/**
+ * Where "Get the free course" goes. Points at the email signup until the free
+ * course landing page exists. Change it here and the button follows.
+ */
+const courseHref = "#join";
+
+const stats = [
+  { value: "1,000+", label: "kids on boards" },
+  { value: "3 years", label: "of teaching beginners" },
+  { value: "400+", label: "first drop-ins (rolling down a ramp)" },
 ];
 
-const sections = [
+const reasons = [
   {
+    title: "A proven pathway",
+    body: "A step-by-step plan from first push to first drop-in.",
+    color: "var(--cyan)",
+    texture: "dots" as const,
+    // Steps going up
+    icon: "M4 20h5v-5h5v-5h5V5",
+  },
+  {
+    title: "Tested at scale",
+    body: "Hundreds of classes with schools, towns, and camps.",
+    color: "var(--pink)",
+    texture: "hatch" as const,
+    // Check mark
+    icon: "M4 13l5 5L20 6",
+  },
+  {
+    title: "A culture of safety",
+    body: "Safe gear, small steps, and coaches who keep every kid rolling.",
+    color: "var(--yellow)",
+    texture: "arcs" as const,
+    // Shield
+    icon: "M12 3l8 3v6c0 4.5-3.4 7.6-8 9-4.6-1.4-8-4.5-8-9V6z",
+  },
+];
+
+const audiences = [
+  {
+    title: "Parents",
+    body: "Your kid wants to skate? You can teach them, even if you've never ridden a board. We'll help you pick the right gear and take your first steps together.",
+    color: "var(--green)",
+    texture: "checker" as const,
     href: "/parent-resources",
-    label: "Parent Resources",
-    blurb: "Guides for parents of kids who want to learn to skateboard.",
+    cta: "Read the parent guides",
   },
   {
-    href: "/about",
-    label: "About Ramp Up",
-    blurb: "Who we are, where we came from, and what we believe.",
+    title: "Would-be coaches",
+    body: "Love skating? Turn it into a side hustle that gives back to your community. Our free beginner course is all you need to get started.",
+    color: "var(--cyan)",
+    texture: "hatch" as const,
+    href: "#free-course",
+    cta: "Start with the free course",
   },
   {
-    href: "/updates",
-    label: "Updates",
-    blurb: "News about where Ramp Up is going.",
-  },
-  {
-    href: "/get-involved",
-    label: "Get Involved",
-    blurb: "Coach with us, or bring Ramp Up to your community.",
-  },
-  {
-    href: "/lancaster",
-    label: "Lancaster Programs",
-    blurb: "Free clinics and multi-week programs in the Lancaster, PA area.",
+    title: "Schools, camps, and PE teachers",
+    body: "Ready to go the extra mile for your kids? See how other schools and camps made skating happen, from finding equipment grants to running their first class.",
+    color: "var(--pink)",
+    texture: "dots" as const,
+    href: "#free-course",
+    cta: "Start with the free course",
   },
 ];
 ---
 
-<BaseLayout title="Ramp Up Skateboarding" description="[Hub meta description to come]">
-  <section>
-    <div class="container">
-      <p class="eyebrow">Ramp Up Skateboarding</p>
-      <h1>[Hub headline to come]</h1>
-      <p class="lede">[One or two sentences on what Ramp Up stands for.]</p>
+<BaseLayout
+  title="Any kid can learn to skate"
+  description="Any kid can learn to skate. Anyone can learn to teach them. Get the free beginner skateboarding course from Ramp Up."
+  ogImage={heroPhoto.src}
+>
+  {/* ---------------------------------------------------------------- hero */}
+  <section class="hero on-dark">
+    <Image
+      src={heroPhoto}
+      alt="A coach in an orange shirt cheering on a girl in a pink helmet as she rolls past a line of kids on skateboards"
+      widths={[720, 1280, 1920]}
+      sizes="100vw"
+      loading="eager"
+      class="parallax-photo"
+      data-parallax="0.5"
+    />
+    <div class="hero-scrim" aria-hidden="true"></div>
+
+    <div class="container hero-inner">
+      <div class="hero-content">
+        <h1>
+          <span>Any kid can learn to skate.</span>
+          <span>Anyone can learn to teach them.</span>
+        </h1>
+        <p class="hero-lede">
+          In three years, one lead coach has brought over a thousand kids and
+          their families into skateboarding across southeast Pennsylvania. We
+          wrote down what we learned, and we're giving it away for free.
+        </p>
+        <a class="button button--primary" href="#free-course">Get the free course</a>
+      </div>
     </div>
+
+    <PlyStripe variant="a" edge />
   </section>
 
-  <section>
-    <div class="container">
-      <h2>What we stand for</h2>
-      <div class="grid cols-3">
-        {themes.map((theme) => (
-          <div class="card">
-            <h3>{theme}</h3>
-            <p>[Copy to come]</p>
-          </div>
-        ))}
+  {/* --------------------------------------------------------- proof strip */}
+  <div class="proof">
+    <div class="draft-gutter">
+      <DraftTag>Mike to confirm the 1,000+ kids and 400+ drop-ins numbers.</DraftTag>
+    </div>
+    <StatBand stats={stats} tone="light" />
+    <PartnerGrid />
+  </div>
+
+  {/* ------------------------------------------------------ what we believe */}
+  <section class="section section--alt">
+    <div class="container belief">
+      <div class="belief-photo">
+        <Image
+          src={beliefPhoto}
+          alt="A boy in a yellow helmet crouching low on his skateboard to roll under a red limbo bar"
+          widths={[520, 900]}
+          sizes="(max-width: 860px) 100vw, 560px"
+        />
+      </div>
+      <div>
+        <p class="eyebrow">What we believe</p>
+        <h2>The next chapter of skateboarding</h2>
+        <p class="belief-body">
+          Skating has always been for the misfits, the creative kids, the ones
+          who fall down and get back up. That spirit isn't going anywhere.
+          What's changing is who gets to join in.
+        </p>
+        <p class="belief-body">
+          Today more families than ever want what skaters have always known:
+          friends, freedom, and the guts to try hard things. We're helping write
+          what comes next.
+        </p>
       </div>
     </div>
   </section>
 
-  <section>
+  {/* -------------------------------------------------------- why it works */}
+  <section class="section">
     <div class="container">
-      <h2>Explore</h2>
-      <div class="grid cols-3">
-        {sections.map((link) => (
-          <a class="card link-card" href={link.href}>
-            <h3>{link.label}</h3>
-            <p>{link.blurb}</p>
-          </a>
-        ))}
+      <h2 class="section-title">Why it works</h2>
+      <div class="grid grid--3 even">
+        {
+          reasons.map((reason) => (
+            <div class="card reason">
+              <CardCap color={reason.color} texture={reason.texture}>
+                <span class="badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d={reason.icon} />
+                  </svg>
+                </span>
+              </CardCap>
+              <h3>{reason.title}</h3>
+              <p>{reason.body}</p>
+            </div>
+          ))
+        }
       </div>
     </div>
   </section>
 
-  <EmailSignupBand heading="[Signup heading to come]" body="[What hub subscribers will get, to come]" />
+  {/* -------------------------------------------------------- testimonials */}
+  <div class="draft-gutter">
+    <DraftTag>
+      Stand-in reviews. Mike to pick three: a parent, a kid's progress, and a
+      partner.
+    </DraftTag>
+  </div>
+  <TestimonialsSection showReviewsLink={false} />
+
+  {/* -------------------------------------------------------- who it's for */}
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Who it's for</h2>
+      <DraftTag>
+        The school stories and grant tips on the third card don't exist on the
+        site yet.
+      </DraftTag>
+      <div class="grid grid--3 even">
+        {
+          audiences.map((audience) => (
+            <div class="card audience">
+              <CardCap color={audience.color} texture={audience.texture} height={44} bleed={30} />
+              <h3>{audience.title}</h3>
+              <p>{audience.body}</p>
+              <a class="link-underline" href={audience.href}>{audience.cta}</a>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  {/* --------------------------------------------------------- free course */}
+  <section class="inset course" id="free-course">
+    <div class="block-dark on-dark course-block">
+      <PatternOverlay
+        pattern="tile"
+        opacity={0.4}
+        mask="radial-gradient(130% 100% at 100% 100%, #000 12%, transparent 68%)"
+      />
+      <div class="course-inner">
+        <DraftTag>
+          This button goes to the email signup below until the course page is
+          built. Signing up does not send the course yet.
+        </DraftTag>
+        <h2>Start free today</h2>
+        <p class="course-body">
+          Get our six-week beginner course, the same one we teach in every
+          class. Free, no catch.
+        </p>
+        <a class="button button--primary" href={courseHref}>Get the free course</a>
+      </div>
+    </div>
+  </section>
+
+  {/* ----------------------------------------------------------- home base */}
+  <section class="inset home-base">
+    <div class="home-card on-dark">
+      <Image
+        src={homeBasePhoto}
+        alt="Kids in helmets holding skateboards and listening to a coach in an indoor space with painted walls"
+        widths={[720, 1280, 1920]}
+        sizes="(max-width: 1280px) 100vw, 1200px"
+        class="parallax-photo"
+        data-parallax="0.5"
+      />
+      <div class="home-scrim" aria-hidden="true"></div>
+      <div class="home-content">
+        <p class="eyebrow">Home base</p>
+        <h2>Where it all started</h2>
+        <p class="home-body">
+          Ramp Up was born in southeast Pennsylvania, and we still coach kids
+          there every week. Live nearby? Find a class near you.
+        </p>
+        <a class="button button--primary button--sm" href="/lancaster">
+          See classes in Lancaster, PA
+        </a>
+      </div>
+    </div>
+  </section>
+
+  {/* ------------------------------------------------------- stay in touch */}
+  <EmailSignupBand
+    heading="Stay in the loop"
+    body="Get skate tips, stories, and news on what's coming next."
+    buttonLabel="Join"
+    successMessage="You're on the list. Talk soon!"
+  />
+
+  <section class="container story">
+    <p>
+      Got a Ramp Up story? <a class="link-underline" href="/contact">Tell us</a>
+    </p>
+    <p class="follow">
+      <a class="link-underline" href="https://www.instagram.com/rampupskateboarding/">Instagram</a>
+      <a class="link-underline" href="https://www.facebook.com/rampupskate">Facebook</a>
+    </p>
+  </section>
 </BaseLayout>
 
 <style>
-  .card h3 {
-    margin-bottom: 0.5rem;
+  /* ------------------------------------------------------------------ hero */
+  .hero {
+    position: relative;
+    min-height: 700px;
+    display: flex;
+    align-items: flex-end;
+    background: var(--ink);
+    overflow: hidden;
   }
 
-  .card p {
+  .hero-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      rgba(35, 32, 30, 0.94) 0%,
+      rgba(35, 32, 30, 0.78) 46%,
+      rgba(35, 32, 30, 0.1) 86%
+    );
+  }
+
+  .hero-inner {
+    position: relative;
+    width: 100%;
+    padding-block: 72px 80px;
+  }
+
+  .hero-content {
+    max-width: 680px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.375rem, 1.3rem + 4.7vw, 4.25rem);
+    line-height: 1.02;
+    margin: 0 0 22px;
+    color: var(--paper);
+  }
+
+  .hero h1 span {
+    display: block;
+  }
+
+  .hero h1 span + span {
+    margin-top: 0.18em;
+    color: var(--yellow);
+  }
+
+  .hero .hero-lede {
+    font-size: clamp(1.0625rem, 1rem + 0.5vw, 1.3125rem);
+    line-height: 1.55;
+    margin: 0 0 34px;
+    max-width: 48ch;
+    color: var(--cream-dim);
+  }
+
+  /* ----------------------------------------------------------------- proof */
+  .proof {
+    padding-top: 40px;
+  }
+
+  .proof :global(.stat-section) {
+    margin-bottom: 0;
+  }
+
+  /* --------------------------------------------------------------- shared */
+  .section-title {
+    font-size: var(--step-h2-section);
+    text-align: center;
+    margin: 0 0 40px;
+  }
+
+  /* Three across or one across. Two and a stray looks like a mistake. */
+  @media (max-width: 980px) {
+    .grid.even {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* --------------------------------------------------------------- belief */
+  .belief {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+
+  .belief-photo {
+    border-radius: var(--r-photo);
+    overflow: hidden;
+    aspect-ratio: 1;
+  }
+
+  .belief-photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .belief h2 {
+    font-size: var(--step-h2-section);
+    margin: 0 0 20px;
+  }
+
+  .belief-body {
+    font-size: 19px;
+    color: var(--ink-70);
+    margin: 0 0 16px;
+  }
+
+  @media (max-width: 860px) {
+    .belief {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    .belief-photo {
+      aspect-ratio: 4 / 3;
+    }
+  }
+
+  /* --------------------------------------------------------------- reasons */
+  .reason {
+    padding: 0 34px 38px;
+    text-align: center;
+  }
+
+  .badge {
+    position: absolute;
+    left: 50%;
+    bottom: -38px;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: var(--white);
+    display: grid;
+    place-items: center;
+  }
+
+  .badge svg {
+    width: 42px;
+    height: 42px;
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .reason h3 {
+    font-size: var(--step-h3);
+    margin: 54px 0 10px;
+  }
+
+  .reason p,
+  .audience p {
+    font-size: 17px;
     color: var(--ink-70);
     margin: 0;
   }
 
-  .link-card {
-    text-decoration: none;
-    color: inherit;
-    display: block;
+  .draft-gutter {
+    padding-inline: var(--gutter);
+  }
+
+  /* -------------------------------------------------------------- audience */
+  .audience {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0 30px 34px;
+  }
+
+  .audience :global(.cap) {
+    align-self: stretch;
+  }
+
+  .audience h3 {
+    font-size: var(--step-h3);
+    margin: 26px 0 10px;
+  }
+
+  .audience p {
+    margin-bottom: 22px;
+  }
+
+  .audience .link-underline {
+    margin-top: auto;
+  }
+
+  /* ---------------------------------------------------------------- course */
+  .course {
+    margin-bottom: var(--section-y);
+    /* Clears the sticky header when a "Get the free course" link lands here. */
+    scroll-margin-top: 110px;
+  }
+
+  .course-block {
+    text-align: center;
+  }
+
+  .course-inner {
+    position: relative;
+  }
+
+  .course h2 {
+    font-size: var(--step-h2);
+    margin: 0 0 14px;
+  }
+
+  .course .course-body {
+    font-size: 20px;
+    color: var(--cream-dim);
+    margin: 0 auto 32px;
+    max-width: 44ch;
+  }
+
+  /* ------------------------------------------------------------- home base */
+  .home-base {
+    margin-bottom: var(--section-y);
+  }
+
+  .home-card {
+    position: relative;
+    min-height: 500px;
+    display: flex;
+    align-items: center;
+    border-radius: var(--r-photo);
+    overflow: hidden;
+  }
+
+  .home-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      rgba(35, 32, 30, 0.92) 0%,
+      rgba(35, 32, 30, 0.7) 46%,
+      rgba(35, 32, 30, 0.05) 84%
+    );
+  }
+
+  .home-content {
+    position: relative;
+    max-width: 600px;
+    padding: 48px var(--gutter);
+  }
+
+  .home-content h2 {
+    font-size: var(--step-h2-section);
+    color: var(--paper);
+    margin: 0 0 16px;
+  }
+
+  .home-content .home-body {
+    font-size: 19px;
+    color: var(--cream-dim);
+    margin: 0 0 28px;
+  }
+
+  /* ----------------------------------------------------------------- story */
+  .story {
+    text-align: center;
+    padding-bottom: var(--section-y);
+  }
+
+  .story p {
+    font-size: 18px;
+    margin: 0 0 18px;
+  }
+
+  .follow {
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+  }
+
+  /* The left-to-right scrims can't cover a narrow screen; go bottom-up. */
+  @media (max-width: 640px) {
+    .hero {
+      min-height: 620px;
+    }
+
+    .hero-scrim,
+    .home-scrim {
+      background: linear-gradient(
+        0deg,
+        rgba(35, 32, 30, 0.95) 30%,
+        rgba(35, 32, 30, 0.78) 75%,
+        rgba(35, 32, 30, 0.45) 100%
+      );
+    }
+
+    .home-card {
+      align-items: flex-end;
+    }
   }
 </style>

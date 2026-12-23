@@ -66,8 +66,8 @@ pages are touched:
 - A placeholder Google reviews URL in the testimonials band
 - ~~`site:` in `astro.config.mjs` unconfirmed~~ Confirmed:
   `https://rampupskateboarding.com`
-- `[Bracketed]` placeholders on the new hub home page `/`. The hub is not
-  live yet; Squarespace still serves the domain
+- Draft tags on the hub home page `/`, on copy and numbers that need a yes. The
+  hub is not live yet; Squarespace still serves the domain
 - `src/data/partners.ts` renders 5 of the 7 partners in `business.md`. Boys and
   Girls Club of Lancaster is missing and needs a logo; Lancaster City needs a PNG
 

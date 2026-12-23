@@ -390,9 +390,23 @@ import EmailSignupBand from "../components/EmailSignupBand.astro";
 | `heading` | no | Defaults to "Join the movement" |
 | `body` | no | The sentence under the heading |
 | `id` | no | The anchor people link to. Defaults to `join`, which is what `/#join` points at. Give a **second** band on the same page a different id. |
+| `buttonLabel` | no | Text on the button. Defaults to "Sign up" |
+| `successMessage` | no | What people see after signing up. The default promises clinic dates, so change it on pages that aren't about clinics. |
 
 This is the site's main conversion point. It belongs at the bottom of most pages.
 Not yet wired to MailerLite — see [Embeds](#8-embeds-and-iframes).
+
+#### `DraftTag`: a visible "not confirmed yet" flag
+
+```astro
+import DraftTag from "../components/DraftTag.astro";
+
+<DraftTag>Mike to confirm this number.</DraftTag>
+```
+
+Visitors can see this, on purpose, so it stands out when you review a preview.
+Delete the tag once the copy is confirmed. A page with one on it is not ready to
+launch. The hub home page, `src/pages/index.astro`, has some now.
 
 <a id="testimonialssection"></a>
 #### `TestimonialsSection` — the dark band of parent quotes
@@ -1263,6 +1277,12 @@ existing link to it — including any Google has indexed. If you rename, update
 **Reorder the Lancaster home page sections**
 → Open `src/pages/lancaster/index.astro`, cut and paste the `<section>` blocks and
 `<Component />` lines in the template into the order you want.
+
+**Edit the hub home page**
+→ Open `src/pages/index.astro`. The numbers, the "Why it works" cards, and the
+"Who it's for" cards are lists at the top. Everything else is in the
+template, in page order. `courseHref` at the top is where the "Get the free
+course" button in the dark block goes.
 
 **Change the header button text**
 → `src/components/SiteHeader.astro`, near the bottom. Update the visible text and

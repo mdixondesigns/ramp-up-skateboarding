@@ -12,7 +12,7 @@ mental health, and about teaching other people to do what Ramp Up does.
 
 | Space | Address | Audience | Status |
 | :--- | :--- | :--- | :--- |
-| Hub | `rampupskateboarding.com` | Anyone, anywhere | Structure built, copy to come |
+| Hub | `rampupskateboarding.com` | Anyone, anywhere | Home page built with draft copy. Not live. |
 | Lancaster | `rampupskateboarding.com/lancaster/` | Lancaster-area parents | Maintenance mode |
 | Course space | `coach.rampupskateboarding.com` | People running sessions, on their phones | Planned. Hosted by Ramp Up, not a third-party platform (Christine, 2026-11-11). Starts with invited reviewers. |
 
@@ -45,15 +45,39 @@ mental health, and about teaching other people to do what Ramp Up does.
   Christine and Mike review and refine it (Christine, 2026-11-11). Its Free
   First Class Kit signup will use a separate MailerLite group for coaches and
   program-starters, not the clinic list.
-- **The funnel below now describes the Lancaster pages.** The hub's own
-  reader, job, and ask still need to be written. [open]
+- **The funnel below describes the Lancaster pages.** The hub home has its own
+  section, next.
 
 ## Hub home `/`
 
-Skeleton only, with visible `[bracketed]` placeholders. It has the five
-themes Christine named (beginners first, kids and families, inclusivity,
-safety, wellness and mental health), with descriptions to come, plus links to
-each section and the email signup. Do not launch with brackets showing.
+Built in December 2026 from Christine and Mike's "Ramp Up Movement Site Plan"
+(November 2026). This replaces the five-theme skeleton.
+
+**Feel.** Something is happening here, and I can be part of it.
+
+**Ask.** Get the free course (the 6-week beginner course).
+
+| Order | Section | Copy status |
+| :--- | :--- | :--- |
+| 1 | Hero | Headline decided. Subline is a draft. |
+| 2 | Proof strip, then partner logos | Draft. Mike to confirm 1,000+ kids and 400+ first drop-ins. |
+| 3 | What we believe | Draft |
+| 4 | Why it works | Decided |
+| 5 | Testimonials | Stand-ins. Mike to pick a parent, a kid's progress, and a partner. |
+| 6 | Who it's for | Section approved. Card copy is a draft. |
+| 7 | Free course callout | Draft. No waitlist teaser on this page. |
+| 8 | Home base, links to `/lancaster` | Draft |
+| 9 | Stay in the loop signup, share your story | Draft |
+
+**Before launch:**
+
+- Clear every `DraftTag` on the page.
+- Build the free course landing page and point `courseHref` at it. Today the
+  button goes to the email signup, which does not send a course.
+- The signup posts to the same MailerLite group as the Lancaster clinic list.
+  See `open-questions.md`.
+- "Tell us" goes to `/contact` until there is a story form.
+- Schools card: the school case studies and grant tips are not written yet.
 
 ## The funnel (Lancaster)
 
