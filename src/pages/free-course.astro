@@ -14,6 +14,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import AccordionSection from "../components/AccordionSection.astro";
 import DraftTag from "../components/DraftTag.astro";
 import EmailSignupBand from "../components/EmailSignupBand.astro";
+import FlipDialog from "../components/FlipDialog.astro";
 import PatternOverlay from "../components/PatternOverlay.astro";
 import PlyStripe from "../components/PlyStripe.astro";
 import SignupForm, { type SignupQuestion } from "../components/SignupForm.astro";
@@ -28,9 +29,6 @@ import visionPhoto from "../assets/photos/radnor-11.jpg";
 /** Mike's video. Leave empty until it exists; a photo stands in for it. */
 const videoId = "";
 const videoTitle = "The skateboard coaching playbook I wish I'd had";
-
-const buttonLabel = "Send me the free playbook";
-const successMessage = "You're in! Keep an eye on your inbox.";
 
 // Optional. They tell us who is signing up and why.
 const questions: SignupQuestion[] = [
@@ -167,7 +165,13 @@ const faqs = [
         classes.
       </p>
 
-      <div class="hook-grid">
+      {/* Every signup button on this page opens the one popup at the bottom of the file. */}
+      <p class="hook-action">
+        <a class="button button--primary" href="/contact" data-flip-open="get-playbook">
+          Get the playbook
+        </a>
+      </p>
+
         {
           videoId ? (
             <div class="video">
@@ -183,8 +187,8 @@ const faqs = [
               <Image
                 src={videoStandIn}
                 alt="A coach guiding a young skater by the hand toward a small green ramp"
-                widths={[640, 1000]}
-                sizes="(max-width: 980px) 100vw, 680px"
+                widths={[640, 1000, 1600]}
+                sizes="(max-width: 900px) 100vw, 860px"
                 loading="eager"
               />
               <div class="stand-in-note">
@@ -193,13 +197,6 @@ const faqs = [
             </div>
           )
         }
-
-        <div class="hook-form" id="signup">
-          <h2>Get it free</h2>
-          <SignupForm id="course-top" askName questions={questions} buttonLabel={buttonLabel} successMessage={successMessage} />
-          <p class="fine-print">No spam. Unsubscribe anytime.</p>
-        </div>
-      </div>
     </div>
     <PlyStripe variant="a" edge />
   </section>
@@ -418,10 +415,8 @@ const faqs = [
     id="course-middle"
     heading="Ready to get rolling?"
     body="Six weeks of beginner lessons, in your hands for free."
-    askName
-    questions={questions}
-    buttonLabel={buttonLabel}
-    successMessage={successMessage}
+    buttonLabel="Get the playbook"
+    opens="get-playbook"
   />
 
   {/* ------------------------------------------------------------- 12. fit */}
@@ -472,11 +467,20 @@ const faqs = [
     id="course-end"
     heading="Your first class starts here"
     body="Courses and live workshops are coming March 1, and seats are limited. Sign up and you'll be first in line."
-    askName
-    questions={questions}
-    buttonLabel={buttonLabel}
-    successMessage={successMessage}
+    buttonLabel="Get the playbook"
+    opens="get-playbook"
   />
+
+  <FlipDialog id="get-playbook" heading="Get it free">
+    <SignupForm
+      id="playbook"
+      askName
+      questions={questions}
+      buttonLabel="Send me the free playbook"
+      successMessage="You're in! Keep an eye on your inbox."
+    />
+    <p class="dialog-note">No spam. Unsubscribe anytime.</p>
+  </FlipDialog>
 </BaseLayout>
 
 <style>
@@ -533,19 +537,24 @@ const faqs = [
     color: var(--cream-dim);
     text-align: center;
     text-wrap: balance;
-    margin: 0 auto 40px;
+    margin: 0 auto 30px;
     max-width: 56ch;
   }
 
-  .hook-grid {
-    display: grid;
-    grid-template-columns: 1.5fr 1fr;
-    gap: 32px;
-    align-items: center;
+  .hook .hook-action {
+    text-align: center;
+    margin: 0 0 48px;
+  }
+
+  .dialog-note {
+    font-size: 15px;
+    margin: 14px 0 0;
   }
 
   .video {
     position: relative;
+    max-width: 860px;
+    margin-inline: auto;
     border-radius: var(--r-photo);
     overflow: hidden;
     aspect-ratio: 16 / 9;
@@ -566,34 +575,6 @@ const faqs = [
   .stand-in-note {
     position: absolute;
     inset: auto 16px 0;
-  }
-
-  .hook-form {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    background: var(--yellow);
-    color: var(--ink);
-    border-radius: var(--r-photo);
-    padding: 32px 28px;
-    text-align: center;
-    scroll-margin-top: 110px;
-  }
-
-  .hook-form h2 {
-    margin-bottom: 18px;
-  }
-
-  .hook-form .fine-print {
-    font-size: 15px;
-    color: var(--ink);
-    margin: 14px 0 0;
-  }
-
-  @media (max-width: 980px) {
-    .hook-grid {
-      grid-template-columns: 1fr;
-    }
   }
 
   /* ----------------------------------------------------------------- prose */

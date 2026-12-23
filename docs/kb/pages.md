@@ -89,7 +89,7 @@ kid, now works at a desk, wants to get outside and give back.
 details light: one line per week, no sample lesson, no equipment list. (The site
 plan cut the week-by-week. It came back as a short preview in December 2026.)
 
-**Order.** Hook with video and signup, sound familiar, see skating the way we
+**Order.** Hook with a button and video, sound familiar, see skating the way we
 do, reviews, meet Coach Mike, what I wish I'd had, the start is the risky part
 (safety), what you get, what's inside week by week, how it works, signup, is
 this for me, myths and FAQ, final signup.
@@ -98,7 +98,10 @@ this for me, myths and FAQ, final signup.
 delivered automatically by email. Nothing beyond that is required, so no account.
 This replaces the November plan where the free course was unlocked by an account
 on the coach site. Two optional questions ask who they are and what they want to
-do. The wording of both is [proposed].
+do. The "who" choices are approved. The "want to" choices are [proposed].
+
+Every signup button on the page opens the same popup with the same form. It
+kickflips into view. No shorter form at the top: you want it or you don't.
 
 **Status.** The headline and the line under it are decided. All other copy is a
 draft, being settled section by section from the top.

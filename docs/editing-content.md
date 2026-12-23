@@ -392,8 +392,7 @@ import EmailSignupBand from "../components/EmailSignupBand.astro";
 | `id` | no | The anchor people link to. Defaults to `join`, which is what `/#join` points at. Give a **second** band on the same page a different id. |
 | `buttonLabel` | no | Text on the button. Defaults to "Sign up" |
 | `successMessage` | no | What people see after signing up. The default promises clinic dates, so change it on pages that aren't about clinics. |
-| `askName` | no | Add it to ask for a first name too |
-| `questions` | no | Optional dropdown questions. Each needs a `name`, a `label` and `options`. See `src/pages/free-course.astro` for a working pair. |
+| `opens` | no | The `id` of a `FlipDialog` on the page. Shows a button that opens the popup instead of a form. |
 
 This is the site's main conversion point. It belongs at the bottom of most pages.
 It sends to MailerLite. See [Embeds](#8-embeds-and-iframes).
@@ -401,15 +400,37 @@ It sends to MailerLite. See [Embeds](#8-embeds-and-iframes).
 #### `SignupForm`: just the form, without the yellow block
 
 `EmailSignupBand` uses this inside itself. Use it directly to put a signup
-somewhere else, like the top of the free course page. It takes `id`,
-`buttonLabel`, `successMessage`, `askName` and `questions`, the same as above. `id` is
-required, and must be different for every form on the page.
+somewhere else, like the popup on the free course page.
+
+| Property | Required | Notes |
+|---|---|---|
+| `id` | **yes** | Different for every form on the page |
+| `buttonLabel`, `successMessage` | no | Same as above |
+| `askName` | no | Add it to ask for a first name too |
+| `questions` | no | Optional dropdown questions. Each needs a `name`, a `label` and `options`. See `src/pages/free-course.astro` for a working pair. |
 
 ```astro
 import SignupForm from "../components/SignupForm.astro";
 
 <SignupForm id="course-top" askName buttonLabel="Send me the free playbook" />
 ```
+
+#### `FlipDialog`: a popup that kickflips in
+
+```astro
+import FlipDialog from "../components/FlipDialog.astro";
+
+<a class="button button--primary" href="#join" data-flip-open="my-popup">Get the playbook</a>
+
+<FlipDialog id="my-popup" heading="Get it free">
+  <p>Anything can go in here.</p>
+</FlipDialog>
+```
+
+`data-flip-open` on the button must match the popup's `id`. Give the button a
+real `href` too, for the rare visitor without JavaScript. Put the popup itself
+at the very end of the page. Anyone who has asked their phone or computer for
+less motion sees it without the flip.
 
 #### `SpeechBubble`: a quote in a speech bubble
 

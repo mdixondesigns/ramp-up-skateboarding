@@ -1,0 +1,243 @@
+---
+/**
+ * A popup that kickflips into place: it comes up showing the underside of a
+ * board, turns over once, and lands with a small bounce.
+ *
+ * Open it from any link with `data-flip-open` set to the dialog's id. Use a
+ * real link to somewhere useful, so the page still works without JavaScript.
+ *
+ * Built on the native <dialog>, which already handles focus, the Escape key,
+ * and keeping the page behind it out of reach. People who ask their device for
+ * less motion get it with no flip.
+ */
+import { Image } from "astro:assets";
+import logo from "../assets/brand/ramp-up-logo.png";
+import PlyStripe from "./PlyStripe.astro";
+import WheelDot from "./WheelDot.astro";
+
+interface Props {
+  id: string;
+  heading: string;
+}
+
+const { id, heading } = Astro.props;
+---
+
+<dialog id={id} class="flip" data-flip aria-labelledby={`${id}-heading`}>
+  <div class="deck">
+    <div class="front">
+      <div class="content">
+        {/* Takes focus on open, so a phone keyboard doesn't cover the landing. */}
+        <h2 id={`${id}-heading`} tabindex="-1" autofocus>{heading}</h2>
+        <slot />
+      </div>
+      <button type="button" class="close" data-flip-close aria-label="Close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+      </button>
+      <PlyStripe variant="a" />
+    </div>
+
+    <div class="underside" aria-hidden="true">
+      <div class="truck"><WheelDot color="var(--cyan)" size={46} /><WheelDot color="var(--cyan)" size={46} /></div>
+      <Image src={logo} alt="" height={150} densities={[1, 2]} loading="eager" />
+      <div class="truck"><WheelDot color="var(--pink)" size={46} /><WheelDot color="var(--pink)" size={46} /></div>
+    </div>
+  </div>
+</dialog>
+
+<style>
+  .flip {
+    width: min(460px, calc(100vw - 32px));
+    max-width: none;
+    max-height: none;
+    margin: auto;
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--ink);
+    /* Lets the card turn in depth, and swing outside its own box. */
+    overflow: visible;
+    perspective: 1100px;
+  }
+
+  .flip::backdrop {
+    background: rgba(35, 32, 30, 0.72);
+  }
+
+  .deck {
+    position: relative;
+    transform-style: preserve-3d;
+  }
+
+  .front,
+  .underside {
+    border-radius: var(--r-photo);
+    overflow: hidden;
+    backface-visibility: hidden;
+  }
+
+  .front {
+    background: var(--yellow);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  }
+
+  .content {
+    max-height: calc(100dvh - 64px);
+    overflow-y: auto;
+    padding: 44px 28px 30px;
+    text-align: center;
+  }
+
+  .underside {
+    position: absolute;
+    inset: 0;
+    transform: rotateX(180deg);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 28px;
+    background: var(--ink)
+      repeating-linear-gradient(135deg, rgba(250, 250, 248, 0.05) 0 8px, transparent 8px 20px);
+  }
+
+  .truck {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  h2 {
+    font-size: var(--step-h2-section);
+    margin: 0 0 20px;
+    outline: none;
+  }
+
+  .close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+    transition: background var(--dur) var(--ease);
+  }
+
+  .close:hover {
+    background: rgba(46, 42, 40, 0.12);
+  }
+
+  .close:focus-visible {
+    outline-color: var(--ink);
+  }
+
+  .close svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 2.6;
+    stroke-linecap: round;
+  }
+
+  :global(html:has(dialog[data-flip][open])) {
+    overflow: hidden;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .flip[open] .deck {
+      animation: kickflip 860ms both;
+    }
+
+    .flip[open]::backdrop {
+      animation: fade 240ms ease-out both;
+    }
+
+    .flip.is-closing .deck {
+      animation: bail 220ms ease-in both;
+    }
+
+    .flip.is-closing::backdrop {
+      animation: fade 220ms ease-in reverse both;
+    }
+  }
+
+  @keyframes kickflip {
+    /* Pop: up from below, underside showing. */
+    0% {
+      transform: translateY(75vh) rotateZ(-12deg) rotateX(-215deg) scale(0.7);
+      animation-timing-function: cubic-bezier(0.2, 0.7, 0.5, 1);
+    }
+    /* Hang there for a beat, so the bottom of the board can be seen. */
+    34% {
+      transform: translateY(6vh) rotateZ(-7deg) rotateX(-162deg) scale(0.85);
+      animation-timing-function: cubic-bezier(0.5, 0, 0.4, 1);
+    }
+    /* Flipped, and caught at the top. */
+    72% {
+      transform: translateY(-26px) rotateZ(2deg) rotateX(0deg) scale(1.02);
+      animation-timing-function: ease-in;
+    }
+    /* Land, with a little give. */
+    87% {
+      transform: translateY(5px) rotateZ(0deg) scale(1.01, 0.98);
+      animation-timing-function: ease-out;
+    }
+    100% {
+      transform: none;
+    }
+  }
+
+  @keyframes bail {
+    to {
+      transform: translateY(40vh) rotateZ(6deg) rotateX(50deg) scale(0.85);
+      opacity: 0;
+    }
+  }
+
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+  }
+</style>
+
+<script>
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  for (const dialog of document.querySelectorAll<HTMLDialogElement>("[data-flip]")) {
+    const close = () => {
+      if (dialog.classList.contains("is-closing")) return;
+      if (calm.matches) return dialog.close();
+      dialog.classList.add("is-closing");
+      // A timer, not animationend, so it always closes even if the animation is cut short.
+      setTimeout(() => {
+        dialog.close();
+        dialog.classList.remove("is-closing");
+      }, 210);
+    };
+
+    for (const opener of document.querySelectorAll(`[data-flip-open="${dialog.id}"]`)) {
+      opener.addEventListener("click", (event) => {
+        event.preventDefault();
+        if (!dialog.open) dialog.showModal();
+      });
+    }
+
+    dialog.querySelector("[data-flip-close]")?.addEventListener("click", close);
+    dialog.addEventListener("cancel", (event) => {
+      event.preventDefault();
+      close();
+    });
+    // A press on the dark area lands on the dialog itself, not the card.
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) close();
+    });
+  }
+</script>
