@@ -392,9 +392,34 @@ import EmailSignupBand from "../components/EmailSignupBand.astro";
 | `id` | no | The anchor people link to. Defaults to `join`, which is what `/#join` points at. Give a **second** band on the same page a different id. |
 | `buttonLabel` | no | Text on the button. Defaults to "Sign up" |
 | `successMessage` | no | What people see after signing up. The default promises clinic dates, so change it on pages that aren't about clinics. |
+| `askName` | no | Add it to ask for a first name too |
 
 This is the site's main conversion point. It belongs at the bottom of most pages.
-Not yet wired to MailerLite — see [Embeds](#8-embeds-and-iframes).
+It sends to MailerLite. See [Embeds](#8-embeds-and-iframes).
+
+#### `SignupForm`: just the form, without the yellow block
+
+`EmailSignupBand` uses this inside itself. Use it directly to put a signup
+somewhere else, like the top of the free course page. It takes `id`,
+`buttonLabel`, `successMessage` and `askName`, the same as above. `id` is
+required, and must be different for every form on the page.
+
+```astro
+import SignupForm from "../components/SignupForm.astro";
+
+<SignupForm id="course-top" askName buttonLabel="Send me the free playbook" />
+```
+
+#### `SpeechBubble`: a quote in a speech bubble
+
+```astro
+import SpeechBubble from "../components/SpeechBubble.astro";
+
+<SpeechBubble author="D. Fairchild">The coaches are very patient.</SpeechBubble>
+```
+
+`author` is optional. `color` sets the bubble color and defaults to white. Don't
+type quote marks, they're added for you.
 
 #### `DraftTag`: a visible "not confirmed yet" flag
 
@@ -406,7 +431,7 @@ import DraftTag from "../components/DraftTag.astro";
 
 Visitors can see this, on purpose, so it stands out when you review a preview.
 Delete the tag once the copy is confirmed. A page with one on it is not ready to
-launch. The hub home page, `src/pages/index.astro`, has some now.
+launch. `src/pages/index.astro` and `src/pages/free-course.astro` have some now.
 
 <a id="testimonialssection"></a>
 #### `TestimonialsSection` — the dark band of parent quotes
@@ -845,11 +870,9 @@ to Sawyer instead, via each session's `registerUrl`.
 
 ### MailerLite (the email signup)
 
-The yellow signup block is styled and validates addresses, but doesn't send
-anywhere yet. In `src/components/EmailSignupBand.astro`, either point the
-`<form>` at your MailerLite embedded-form endpoint (Integrations → Embedded
-forms), or replace the whole `<form>` with their snippet. Styling and layout
-already match the design, so only the destination changes.
+Every signup on the site sends to one MailerLite form. The address is in
+`src/components/SignupForm.astro`. Right now clinic families and free course
+signups all land in the same MailerLite group.
 
 ### YouTube
 
@@ -1284,6 +1307,10 @@ existing link to it — including any Google has indexed. If you rename, update
 template, in page order. `courseHref` at the top is where the "Get the free
 course" button in the dark block goes.
 
+**Edit the free course page**
+→ Open `src/pages/free-course.astro`. The checklist, myths, FAQ and quotes are
+lists at the top. When Mike's video is on YouTube, put its id in `videoId`.
+
 **Change the header button text**
 → `src/components/SiteHeader.astro`, near the bottom. Update the visible text and
 the `aria-label` together.
@@ -1343,7 +1370,7 @@ anything still boxed is publicly visible as unfinished.
 | What | Where |
 |---|---|
 | Sawyer embed code | `src/components/SawyerEmbed.astro` |
-| MailerLite form endpoint | `src/components/EmailSignupBand.astro` |
+| A separate MailerLite form for the free course | `src/components/SignupForm.astro` |
 | Real Google Business reviews URL | `src/components/TestimonialsSection.astro` |
 | Real clinic dates, venues, register links | `src/data/clinics.ts` |
 | Confirm Instagram / Facebook URLs | `src/data/navigation.ts` (also on Contact) |

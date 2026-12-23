@@ -27,11 +27,8 @@ import heroPhoto from "../assets/photos/ramp_up-54.jpg";
 import beliefPhoto from "../assets/photos/ramp_up-62.jpg";
 import homeBasePhoto from "../assets/photos/rootdown-54.jpg";
 
-/**
- * Where "Get the free course" goes. Points at the email signup until the free
- * course landing page exists. Change it here and the button follows.
- */
-const courseHref = "#join";
+/** Where every "Get the free course" button and link goes. */
+const courseHref = "/free-course";
 
 const stats = [
   { value: "1,000+", label: "kids on boards" },
@@ -80,7 +77,7 @@ const audiences = [
     body: "Love skating? Turn it into a side hustle that gives back to your community. Our free beginner course is all you need to get started.",
     color: "var(--cyan)",
     texture: "hatch" as const,
-    href: "#free-course",
+    href: courseHref,
     cta: "Start with the free course",
   },
   {
@@ -88,7 +85,7 @@ const audiences = [
     body: "Ready to go the extra mile for your kids? See how other schools and camps made skating happen, from finding equipment grants to running their first class.",
     color: "var(--pink)",
     texture: "dots" as const,
-    href: "#free-course",
+    href: courseHref,
     cta: "Start with the free course",
   },
 ];
@@ -123,7 +120,7 @@ const audiences = [
           their families into skateboarding across southeast Pennsylvania. We
           wrote down what we learned, and we're giving it away for free.
         </p>
-        <a class="button button--primary" href="#free-course">Get the free course</a>
+        <a class="button button--primary" href={courseHref}>Get the free course</a>
       </div>
     </div>
 
@@ -224,7 +221,7 @@ const audiences = [
   </section>
 
   {/* --------------------------------------------------------- free course */}
-  <section class="inset course" id="free-course">
+  <section class="inset course">
     <div class="block-dark on-dark course-block">
       <PatternOverlay
         pattern="tile"
@@ -232,10 +229,6 @@ const audiences = [
         mask="radial-gradient(130% 100% at 100% 100%, #000 12%, transparent 68%)"
       />
       <div class="course-inner">
-        <DraftTag>
-          This button goes to the email signup below until the course page is
-          built. Signing up does not send the course yet.
-        </DraftTag>
         <h2>Start free today</h2>
         <p class="course-body">
           Get our six-week beginner course, the same one we teach in every
@@ -485,8 +478,6 @@ const audiences = [
   /* ---------------------------------------------------------------- course */
   .course {
     margin-bottom: var(--section-y);
-    /* Clears the sticky header when a "Get the free course" link lands here. */
-    scroll-margin-top: 110px;
   }
 
   .course-block {

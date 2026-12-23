@@ -72,12 +72,38 @@ Built in December 2026 from Christine and Mike's "Ramp Up Movement Site Plan"
 **Before launch:**
 
 - Clear every `DraftTag` on the page.
-- Build the free course landing page and point `courseHref` at it. Today the
-  button goes to the email signup, which does not send a course.
 - The signup posts to the same MailerLite group as the Lancaster clinic list.
   See `open-questions.md`.
 - "Tell us" goes to `/contact` until there is a story form.
 - Schools card: the school case studies and grant tips are not written yet.
+
+## Free course `/free-course`
+
+Built in December 2026 from the same site plan. Not in the menu yet. The hub
+home links to it.
+
+**Reader.** Someone who might teach kids to skate. The favorite: skated as a
+kid, now works at a desk, wants to get outside and give back.
+
+**Job.** Get the email. Do not go into course details: no sample lesson, no
+week-by-week, no equipment list.
+
+**Order.** Hook with video and signup, sound familiar, see skating the way we
+do, reviews, meet Coach Mike, what I wish I'd had, what you get, signup, is this
+for me, myths and FAQ, final signup.
+
+**Status.** The headline is decided. All other copy is a draft.
+
+**Before launch:**
+
+- Clear every `DraftTag` on the page.
+- Decide how the course is delivered: by email, or an account on
+  `coach.rampupskateboarding.com`. Signing up does not send it yet.
+- Give it its own MailerLite form, and check that first names arrive.
+- Settle the name. The copy says both "course" and "playbook."
+- Mike to decide whether any first-year money figures are public. None are on
+  the page or in this repo.
+- Confirm the March 1 date.
 
 ## The funnel (Lancaster)
 
