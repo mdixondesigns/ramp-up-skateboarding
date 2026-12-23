@@ -162,6 +162,10 @@ const faqs = [
         <span>Anyone can teach kids to skate.</span>
         <span>Grab the free playbook.</span>
       </h1>
+      <p class="hook-sub">
+        Six beginner lessons, ready to run. The same ones we use in our own
+        classes.
+      </p>
 
       <div class="hook-grid">
         {
@@ -512,7 +516,7 @@ const faqs = [
     line-height: 1.04;
     color: var(--paper);
     text-align: center;
-    margin: 0 auto 44px;
+    margin: 0 auto 18px;
   }
 
   .hook h1 span {
@@ -521,6 +525,16 @@ const faqs = [
 
   .hook h1 span + span {
     color: var(--yellow);
+  }
+
+  .hook .hook-sub {
+    font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.3125rem);
+    line-height: 1.5;
+    color: var(--cream-dim);
+    text-align: center;
+    text-wrap: balance;
+    margin: 0 auto 40px;
+    max-width: 56ch;
   }
 
   .hook-grid {

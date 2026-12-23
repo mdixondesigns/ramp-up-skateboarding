@@ -100,7 +100,8 @@ This replaces the November plan where the free course was unlocked by an account
 on the coach site. Two optional questions ask who they are and what they want to
 do. The wording of both is [proposed].
 
-**Status.** The headline is decided. All other copy is a draft.
+**Status.** The headline and the line under it are decided. All other copy is a
+draft, being settled section by section from the top.
 
 **Before launch:**
 
