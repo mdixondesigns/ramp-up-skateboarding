@@ -1,7 +1,7 @@
 ---
 /**
- * Free course landing page. Its only job is to get the email, so it stays out
- * of course details on purpose.
+ * Free course landing page. Its only job is to get the email, so course details
+ * stop at one line per week.
  *
  * Copy is from Christine and Mike's "Ramp Up Movement Site Plan" (November
  * 2026). See "Free course" in docs/kb/pages.md.
@@ -16,8 +16,9 @@ import DraftTag from "../components/DraftTag.astro";
 import EmailSignupBand from "../components/EmailSignupBand.astro";
 import PatternOverlay from "../components/PatternOverlay.astro";
 import PlyStripe from "../components/PlyStripe.astro";
-import SignupForm from "../components/SignupForm.astro";
+import SignupForm, { type SignupQuestion } from "../components/SignupForm.astro";
 import SpeechBubble from "../components/SpeechBubble.astro";
+import StepCard from "../components/StepCard.astro";
 import WheelDot from "../components/WheelDot.astro";
 import { testimonials } from "../data/testimonials";
 
@@ -31,6 +32,34 @@ const videoTitle = "The skateboard coaching playbook I wish I'd had";
 const buttonLabel = "Send me the free playbook";
 const successMessage = "You're in! Keep an eye on your inbox.";
 
+// Optional. They tell us who is signing up and why.
+const questions: SignupQuestion[] = [
+  {
+    name: "who",
+    label: "I'm a...",
+    options: [
+      "Parent",
+      "Skater who wants to coach",
+      "Coach already",
+      "Teacher, school, or camp",
+      "Town or rec center",
+      "Skate shop",
+      "Something else",
+    ],
+  },
+  {
+    name: "goal",
+    label: "I want to...",
+    options: [
+      "Teach my own kid",
+      "Start classes in my town",
+      "Bring skating to my school or camp",
+      "Get better at coaching",
+      "Just take a look",
+    ],
+  },
+];
+
 // Stand-ins until Mike picks his favorites.
 const quotes = ["D. Fairchild", "J. Knaus", "V. Paluch"].map(
   (author) => testimonials.find((t) => t.author === author)!
@@ -40,6 +69,37 @@ const included = [
   "Six complete lessons, ready to run",
   "Step-by-step guides for every activity in them",
   "Coach tips built right into each lesson, right when you need them",
+];
+
+// Same six weeks as Foundations. See docs/kb/curriculum.md.
+const weeks = [
+  { title: "Get rolling", body: "Wheels locked at first. Then the first real push." },
+  { title: "Turning", body: "Two kinds of turns, learned through games." },
+  { title: "The drop-in", body: "Rolling down a small 12-inch ramp." },
+  { title: "Rails", body: "Riding straight over a beginner rail. No jumping needed." },
+  { title: "Getting air", body: "Off a small ramp, with all four wheels off the ground." },
+  { title: "Build your own skatepark", body: "Kids pick the pieces, build it, and skate it." },
+];
+
+const steps = [
+  {
+    title: "Sign up",
+    body: "Tell us your first name and your email.",
+    color: "var(--cyan)",
+    texture: "dots" as const,
+  },
+  {
+    title: "Get the playbook",
+    body: "It lands in your inbox. All six lessons, ready when you are.",
+    color: "var(--pink)",
+    texture: "hatch" as const,
+  },
+  {
+    title: "Teach your first class",
+    body: "Start with your own kid, or a few from the neighborhood.",
+    color: "var(--yellow)",
+    texture: "arcs" as const,
+  },
 ];
 
 const checklist = [
@@ -132,7 +192,7 @@ const faqs = [
 
         <div class="hook-form" id="signup">
           <h2>Get it free</h2>
-          <SignupForm id="course-top" askName buttonLabel={buttonLabel} successMessage={successMessage} />
+          <SignupForm id="course-top" askName questions={questions} buttonLabel={buttonLabel} successMessage={successMessage} />
           <p class="fine-print">No spam. Unsubscribe anytime.</p>
         </div>
       </div>
@@ -142,8 +202,8 @@ const faqs = [
 
   <div class="draft-gutter">
     <DraftTag>
-      Signing up adds people to the current email list. It does not send the
-      playbook yet.
+      The form isn't hooked up to Sawyer yet, so the playbook doesn't send and
+      the two optional answers may not be saved.
     </DraftTag>
   </div>
 
@@ -233,7 +293,58 @@ const faqs = [
     </div>
   </section>
 
-  {/* ------------------------------------------------------------ 7. value */}
+  {/* ----------------------------------------------------------- 7. safety */}
+  {/*
+    Wording matters here. The source says a third of injuries, not most, and
+    nobody has measured whether this course lowers them. See "The first week"
+    in docs/kb/operations.md before editing.
+  */}
+  <section class="section section--alt safety-section">
+    <div class="container">
+      <DraftTag>
+        Open the source link and check the number. Mike to confirm the two
+        stories in his words.
+      </DraftTag>
+      <div class="safety">
+        <div class="safety-stat">
+          <p class="big">1 in 3</p>
+          <p class="big-label">
+            skateboard injuries happen in the first week of learning.
+          </p>
+          <p class="source">
+            Source:{" "}
+            <a
+              class="link-underline"
+              href="https://www.healthychildren.org/English/safety-prevention/at-play/Pages/Skateboard-Safety.aspx"
+              target="_blank"
+              rel="noopener noreferrer">American Academy of Pediatrics</a
+            >
+          </p>
+        </div>
+        <div class="prose">
+          <h2>The start is the risky part</h2>
+          <p>
+            I see it all the time. A parent watches our first class, goes home,
+            and hops on a board with their kid. They show up to the second class
+            with an arm in a sling.
+          </p>
+          <p>
+            When you're new, what you think will happen and what the board does
+            are two different things. That gap is what hurts people. With time
+            you loosen up, find your balance, and learn how to fall. I've skated
+            on and off for 20 years and never broken a bone doing it.
+          </p>
+          <p>
+            So we built this course around that first hour. Helmets on. Wheels
+            locked, so the board can't roll away. Then one small step at a time.
+          </p>
+          <p>Skating always comes with some risk. A good start helps.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* ------------------------------------------------------------ 8. value */}
   <section class="inset value">
     <div class="block-dark on-dark">
       <div class="value-grid">
@@ -262,18 +373,55 @@ const faqs = [
     </div>
   </section>
 
-  {/* --------------------------------------------------------- 8. signup 2 */}
+  {/* ---------------------------------------------------- 9. what's inside */}
+  <section class="flush">
+    <div class="container">
+      <h2 class="centered">What's inside, week by week</h2>
+      <ol class="weeks">
+        {
+          weeks.map((week, i) => (
+            <li>
+              <span class="week-number" aria-hidden="true">{i + 1}</span>
+              <div>
+                <h3>{week.title}</h3>
+                <p>{week.body}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  {/* ---------------------------------------------------- 10. how it works */}
+  <section class="flush">
+    <div class="container">
+      <h2 class="centered">How it works</h2>
+      <div class="grid grid--3 even">
+        {
+          steps.map((step, i) => (
+            <StepCard number={i + 1} title={step.title} color={step.color} texture={step.texture}>
+              {step.body}
+            </StepCard>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  {/* -------------------------------------------------------- 11. signup 2 */}
   <EmailSignupBand
     id="course-middle"
     heading="Ready to get rolling?"
     body="Six weeks of beginner lessons, in your hands for free."
     askName
+    questions={questions}
     buttonLabel={buttonLabel}
     successMessage={successMessage}
   />
 
-  {/* -------------------------------------------------------------- 9. fit */}
-  <section class="fit">
+  {/* ------------------------------------------------------------- 12. fit */}
+  <section class="flush fit">
     <div class="container">
       <h2 class="centered">Is this for me?</h2>
       <p class="centered fit-sub">This playbook is for you if:</p>
@@ -292,7 +440,7 @@ const faqs = [
     </div>
   </section>
 
-  {/* ------------------------------------------------ 10. myths, then FAQ */}
+  {/* ------------------------------------------------ 13. myths, then FAQ */}
   <section class="section section--alt">
     <div class="container">
       <h2 class="centered">Three things that stop people</h2>
@@ -312,7 +460,7 @@ const faqs = [
 
   <AccordionSection heading="Questions people ask" items={faqs} openFirst />
 
-  {/* ----------------------------------------------------------- 11. close */}
+  {/* ----------------------------------------------------------- 14. close */}
   <div class="draft-gutter">
     <DraftTag>Confirm the March 1 date below before this goes live.</DraftTag>
   </div>
@@ -321,6 +469,7 @@ const faqs = [
     heading="Your first class starts here"
     body="Courses and live workshops are coming March 1, and seats are limited. Sign up and you'll be first in line."
     askName
+    questions={questions}
     buttonLabel={buttonLabel}
     successMessage={successMessage}
   />
@@ -378,7 +527,7 @@ const faqs = [
     display: grid;
     grid-template-columns: 1.5fr 1fr;
     gap: 32px;
-    align-items: stretch;
+    align-items: center;
   }
 
   .video {
@@ -479,9 +628,107 @@ const faqs = [
     background: var(--ink-deep);
   }
 
+  /* ---------------------------------------------------------------- safety */
+  .safety {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    gap: 64px;
+    align-items: center;
+  }
+
+  .safety-stat {
+    background: var(--cyan);
+    border-radius: var(--r-photo);
+    padding: 44px 36px;
+  }
+
+  .big {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(4rem, 2.6rem + 5vw, 6.5rem);
+    line-height: 0.95;
+    margin: 0 0 14px;
+  }
+
+  .big-label {
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.35;
+    margin: 0 0 24px;
+  }
+
+  .source {
+    font-size: 15px;
+    margin: 0;
+  }
+
+  .source .link-underline {
+    font-size: inherit;
+    border-color: var(--ink);
+  }
+
+  @media (max-width: 860px) {
+    .safety {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+  }
+
+  /* ----------------------------------------------------------------- weeks */
+  .weeks {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 36px 40px;
+    list-style: none;
+    margin: 36px 0 0;
+    padding: 0;
+  }
+
+  .weeks li {
+    display: flex;
+    gap: 18px;
+  }
+
+  .week-number {
+    flex: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--yellow);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 24px;
+  }
+
+  .weeks h3 {
+    font-size: 22px;
+    margin: 10px 0 6px;
+  }
+
+  .weeks p {
+    font-size: 17px;
+    color: var(--ink-70);
+    margin: 0;
+  }
+
+  @media (max-width: 980px) {
+    .weeks {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .weeks {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+  }
+
   /* ----------------------------------------------------------------- value */
   .value {
-    margin-bottom: var(--section-y);
+    margin-block: var(--section-y);
   }
 
   .value-grid {
@@ -525,9 +772,13 @@ const faqs = [
   }
 
   /* ------------------------------------------------------------------- fit */
-  /* No top padding: the yellow band above already ends with a section gap. */
-  .fit {
+  /* No top padding: the block above already ends with a section gap. */
+  .flush {
     padding-bottom: var(--section-y);
+  }
+
+  .flush .grid {
+    margin-top: 36px;
   }
 
   .fit h2 {

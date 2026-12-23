@@ -1,5 +1,5 @@
 ---
-import SignupForm from "./SignupForm.astro";
+import SignupForm, { type SignupQuestion } from "./SignupForm.astro";
 
 /**
  * The yellow "Join the movement" block. Appears at the foot of every designed
@@ -15,6 +15,8 @@ interface Props {
   successMessage?: string;
   /** Ask for a first name as well as an email. */
   askName?: boolean;
+  /** Optional dropdown questions, passed straight to SignupForm. */
+  questions?: SignupQuestion[];
 }
 
 const {
@@ -24,6 +26,7 @@ const {
   buttonLabel,
   successMessage,
   askName,
+  questions,
 } = Astro.props;
 ---
 
@@ -36,7 +39,7 @@ const {
     <h2>{heading}</h2>
     <p class="band-body">{body}</p>
 
-    <SignupForm id={id} buttonLabel={buttonLabel} successMessage={successMessage} askName={askName} />
+    <SignupForm id={id} buttonLabel={buttonLabel} successMessage={successMessage} askName={askName} questions={questions} />
 
     <p class="fine-print">We never share your address. Unsubscribe any time.</p>
   </div>

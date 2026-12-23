@@ -3,6 +3,14 @@
  * The email signup form on its own. EmailSignupBand wraps it in the yellow
  * block; the free course page also uses it bare.
  */
+export interface SignupQuestion {
+  /** The field name the answer is sent under. */
+  name: string;
+  /** Shown as the first, empty choice. */
+  label: string;
+  options: string[];
+}
+
 interface Props {
   /** Unique on the page. Names the field ids and the hidden iframe. */
   id: string;
@@ -11,6 +19,8 @@ interface Props {
   successMessage?: string;
   /** Ask for a first name as well as an email. */
   askName?: boolean;
+  /** Optional dropdown questions. Nobody has to answer them to sign up. */
+  questions?: SignupQuestion[];
 }
 
 const {
@@ -18,6 +28,7 @@ const {
   buttonLabel = "Sign up",
   successMessage = "You're on the list. We'll email you as soon as the next dates go up.",
   askName = false,
+  questions = [],
 } = Astro.props;
 ---
 
@@ -66,6 +77,17 @@ const {
       autocomplete="email"
       required
     />
+    {
+      questions.map((q) => (
+        <>
+          <label class="visually-hidden" for={`${id}-${q.name}`}>{q.label} (optional)</label>
+          <select id={`${id}-${q.name}`} name={`fields[${q.name}]`}>
+            <option value="">{q.label} (optional)</option>
+            {q.options.map((option) => <option>{option}</option>)}
+          </select>
+        </>
+      ))
+    }
     <input type="hidden" name="ml-submit" value="1" />
     <input type="hidden" name="anticsrf" value="true" />
     <button type="submit">{buttonLabel}</button>
@@ -96,7 +118,8 @@ const {
     max-width: 440px;
   }
 
-  .signup input {
+  .signup input,
+  .signup select {
     flex: 1;
     min-width: 0;
     font-family: var(--font-body);
@@ -106,6 +129,17 @@ const {
     border-radius: var(--r-pill);
     background: var(--white);
     color: var(--ink);
+  }
+
+  /* A native select, with our own arrow so it matches the inputs. */
+  .signup select {
+    appearance: none;
+    width: 100%;
+    padding-right: 48px;
+    text-overflow: ellipsis;
+    background: var(--white)
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%232e2a28' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+      no-repeat right 24px center / 12px;
   }
 
   .signup button {

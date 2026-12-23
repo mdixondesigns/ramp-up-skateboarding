@@ -88,8 +88,10 @@ All answered, in `team.md`. Both "[Answer]" placeholders on
   `vercel.json`. `/opt-in` and `/opt-in-2` ("Vendor -
   Newsletter") go to the hub signup. Vendors do not need their own signup
   (Christine, 2026-11-11).
-- Whether hub subscribers and Lancaster clinic subscribers should be separate
-  MailerLite groups. Right now both forms post to the same one.
-- The MailerLite group and form for the playbook's Free First Class Kit
-  signup (decided: separate group; not created yet).
+- Whether hub, free course, and Lancaster clinic subscribers should be kept as
+  separate groups in Sawyer. Right now every form posts to one MailerLite group.
+- Whether the Sawyer Marketing Suite add-on is turned on, and whether its forms
+  can be styled to match the site.
+- What the coach site is for now that the free course goes out by email. See
+  "Free course" in `pages.md`.
 - A name for the course app's space.

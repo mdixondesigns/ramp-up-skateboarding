@@ -85,25 +85,34 @@ home links to it.
 **Reader.** Someone who might teach kids to skate. The favorite: skated as a
 kid, now works at a desk, wants to get outside and give back.
 
-**Job.** Get the email. Do not go into course details: no sample lesson, no
-week-by-week, no equipment list.
+**Job.** Get the email. The free course is a token of good faith. Keep course
+details light: one line per week, no sample lesson, no equipment list. (The site
+plan cut the week-by-week. It came back as a short preview in December 2026.)
 
 **Order.** Hook with video and signup, sound familiar, see skating the way we
-do, reviews, meet Coach Mike, what I wish I'd had, what you get, signup, is this
-for me, myths and FAQ, final signup.
+do, reviews, meet Coach Mike, what I wish I'd had, the start is the risky part
+(safety), what you get, what's inside week by week, how it works, signup, is
+this for me, myths and FAQ, final signup.
+
+**Signup, decided December 2026.** First name and email, and the playbook is
+delivered automatically by email. Nothing beyond that is required, so no account.
+This replaces the November plan where the free course was unlocked by an account
+on the coach site. Two optional questions ask who they are and what they want to
+do. The wording of both is [proposed].
 
 **Status.** The headline is decided. All other copy is a draft.
 
 **Before launch:**
 
 - Clear every `DraftTag` on the page.
-- Decide how the course is delivered: by email, or an account on
-  `coach.rampupskateboarding.com`. Signing up does not send it yet.
-- Give it its own MailerLite form, and check that first names arrive.
+- Build the form and the automatic email in Sawyer, then connect the page.
+  Signing up does not send the playbook yet.
 - Settle the name. The copy says both "course" and "playbook."
 - Mike to decide whether any first-year money figures are public. None are on
   the page or in this repo.
 - Confirm the March 1 date.
+- Check the injury number against its source. See "The first week" in
+  `operations.md`.
 
 ## The funnel (Lancaster)
 

@@ -254,6 +254,40 @@ over a facility.
 Stepping on and off the board is the first skill. Skate Trainers immobilize 
 the wheels. Pushing and cruising comes next with an emphasise on a wide, stable stance.
 
+## The first week
+
+The safety story for the free course page, given in December 2026: beginners get
+hurt because what they expect and what the board does are far apart. Time brings
+balance, looseness, and knowing how to fall. Parents have arrived at a second
+class with an arm in a sling after trying a board at home. The course is
+designed around the first hour for that reason.
+
+**The number.** About one third of skateboard injuries happen in the first week
+of learning. The American Academy of Pediatrics says so on its
+[Skateboard Safety page](https://www.healthychildren.org/English/safety-prevention/at-play/Pages/Skateboard-Safety.aspx),
+and an older CPSC fact sheet has the same figure. It was found through search
+results. Nobody has opened the page to check it yet, and the original study
+looks decades old. [unverified]
+
+**What we can and cannot say:**
+
+- Say "one in three in the first week." Do not say "most injuries happen to
+  beginners." No source found supports "most."
+- Say the course is built around the first hour. Do not say it reduces injuries,
+  or by how much. Nobody has measured that.
+- Do not say the free course teaches falling. Foundations does not. See
+  `curriculum.md`.
+- Do not name public figures who got hurt skating. The one example raised could
+  not be confirmed.
+
+## Email and contacts
+
+**MailerLite is being retired. Email and contacts are moving to Sawyer**
+(December 2026), using its Marketing Suite. Per Sawyer's help pages, it is a paid
+add-on with a CRM, email campaigns, automations, and signup forms that can be
+embedded on a website. "A form is submitted" can start an automation. The site
+still sends to MailerLite until the Sawyer form exists.
+
 ## Registration
 
 Sawyer is the registration platform. Most program pages carry a Sawyer embed.

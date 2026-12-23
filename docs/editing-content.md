@@ -393,6 +393,7 @@ import EmailSignupBand from "../components/EmailSignupBand.astro";
 | `buttonLabel` | no | Text on the button. Defaults to "Sign up" |
 | `successMessage` | no | What people see after signing up. The default promises clinic dates, so change it on pages that aren't about clinics. |
 | `askName` | no | Add it to ask for a first name too |
+| `questions` | no | Optional dropdown questions. Each needs a `name`, a `label` and `options`. See `src/pages/free-course.astro` for a working pair. |
 
 This is the site's main conversion point. It belongs at the bottom of most pages.
 It sends to MailerLite. See [Embeds](#8-embeds-and-iframes).
@@ -401,7 +402,7 @@ It sends to MailerLite. See [Embeds](#8-embeds-and-iframes).
 
 `EmailSignupBand` uses this inside itself. Use it directly to put a signup
 somewhere else, like the top of the free course page. It takes `id`,
-`buttonLabel`, `successMessage` and `askName`, the same as above. `id` is
+`buttonLabel`, `successMessage`, `askName` and `questions`, the same as above. `id` is
 required, and must be different for every form on the page.
 
 ```astro
@@ -874,6 +875,11 @@ Every signup on the site sends to one MailerLite form. The address is in
 `src/components/SignupForm.astro`. Right now clinic families and free course
 signups all land in the same MailerLite group.
 
+**This is moving to Sawyer.** MailerLite is being retired in favor of Sawyer's
+Marketing Suite. Sawyer gives you its own embed code for a form, so the switch
+means pasting that code into `SignupForm.astro` or restyling Sawyer's form to
+match.
+
 ### YouTube
 
 Don't paste a YouTube iframe. Use [`VideoFeature`](#videofeature) with the video
@@ -1308,8 +1314,8 @@ template, in page order. `courseHref` at the top is where the "Get the free
 course" button in the dark block goes.
 
 **Edit the free course page**
-→ Open `src/pages/free-course.astro`. The checklist, myths, FAQ and quotes are
-lists at the top. When Mike's video is on YouTube, put its id in `videoId`.
+→ Open `src/pages/free-course.astro`. The weeks, steps, checklist, myths, FAQ
+and quotes are lists at the top. When Mike's video is on YouTube, put its id in `videoId`.
 
 **Change the header button text**
 → `src/components/SiteHeader.astro`, near the bottom. Update the visible text and
@@ -1370,7 +1376,7 @@ anything still boxed is publicly visible as unfinished.
 | What | Where |
 |---|---|
 | Sawyer embed code | `src/components/SawyerEmbed.astro` |
-| A separate MailerLite form for the free course | `src/components/SignupForm.astro` |
+| Swap MailerLite for a Sawyer Marketing Suite form | `src/components/SignupForm.astro` |
 | Real Google Business reviews URL | `src/components/TestimonialsSection.astro` |
 | Real clinic dates, venues, register links | `src/data/clinics.ts` |
 | Confirm Instagram / Facebook URLs | `src/data/navigation.ts` (also on Contact) |
