@@ -406,7 +406,7 @@ somewhere else, like the popup on the free course page.
 |---|---|---|
 | `id` | **yes** | Different for every form on the page |
 | `buttonLabel`, `successMessage` | no | Same as above |
-| `askName` | no | Add it to ask for a first name too |
+| `askName` | no | Add it to ask for a first name too. People then have to fill it in to sign up. |
 | `questions` | no | Optional dropdown questions. Each needs a `name`, a `label` and `options`. See `src/pages/free-course.astro` for a working pair. |
 
 ```astro

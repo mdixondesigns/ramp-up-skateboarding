@@ -77,14 +77,16 @@ const { id, heading } = Astro.props;
   }
 
   .front {
+    /* A strip for the close button, so the content never scrolls under it. */
+    padding-top: 56px;
     background: var(--yellow);
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
   }
 
   .content {
-    max-height: calc(100dvh - 64px);
+    max-height: calc(100dvh - 120px);
     overflow-y: auto;
-    padding: 44px 28px 30px;
+    padding: 0 28px 30px;
     text-align: center;
   }
 
