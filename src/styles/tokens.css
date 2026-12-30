@@ -1,6 +1,7 @@
 /*
  * Ramp Up design tokens.
- * Source of truth: docs/design-system.md (Claude Design handoff).
+ * This file is the source of truth for exact values.
+ * How to use them: docs/kb/brand-guide.md.
  * Change a value here, not in a component.
  */
 
@@ -31,6 +32,7 @@
   /*
    * Brand hues fail contrast as text on light backgrounds. These darkened
    * variants are AA-compliant and are the ONLY ones allowed for text.
+   * Exception: --cat-safety-gear is 3.75:1 on white, so large type only.
    */
   --cat-getting-started: #2c7f94;
   --cat-safety-gear: #c4677f;

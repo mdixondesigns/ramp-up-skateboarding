@@ -6,9 +6,11 @@ beginner-first skateboarding for kids and families, with the local Lancaster
 programs in a maintenance-mode section under `/lancaster/`. See "Site
 structure" in `docs/kb/pages.md` before moving or adding pages.
 
-The audience is parents of kids aged 5 to 14 who have never skated. The site's
-job is to provide 30 minutes of informational content for parents with kids
-who want to learn to skateboard, and get a registration or an email address.
+The hub speaks to parents, would-be coaches, and schools, camps, and PE
+teachers. The Lancaster pages speak to parents of kids aged 5 to 14 who have
+never skated. See "Who is reading" in `docs/kb/brand-voice.md`. The site's
+job is to provide 30 minutes of informational content for parents with kids who
+want to learn to skateboard, and get a registration or an email address.
 
 ## Knowledge base
 
@@ -18,6 +20,7 @@ needs.** These files exist so you don't have to load all of them.
 | Working on | Read |
 | :--- | :--- |
 | Any copy at all | `docs/kb/brand-voice.md` |
+| Anything visual: logo, color, type, shapes, photos, print | `docs/kb/brand-guide.md` |
 | Writing or restructuring a page | `docs/kb/pages.md` |
 | Program pages, levels, how kids progress | `docs/kb/programs.md` |
 | Week-by-week lesson content, lesson plans, activities | `docs/kb/curriculum.md` |
@@ -67,8 +70,10 @@ way pages are laid out, update that guide in the same pass.** It is written for
 someone who knows HTML and not Astro, so keep it concrete and keep the examples
 copy-pasteable.
 
-`docs/design-system.md` is the original design handoff: tokens, motifs, and the
-intent behind the three designed pages.
+`docs/design-system.md` is the original design handoff, kept as history. For
+current visual rules use `docs/kb/brand-guide.md`, and for exact values use
+`src/styles/tokens.css`. The brand book is a designed copy of the brand guide.
+**Change the guide first, then the book.**
 
 ## Development
 

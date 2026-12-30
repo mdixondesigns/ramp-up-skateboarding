@@ -7,25 +7,47 @@ How everything on this site should sound. Read this before writing any copy.
 - **No em dashes.** Ever. Use a period, a comma, or a colon.
 - **Third grade reading level.** Short sentences. Common words. One idea per
   sentence.
-- **Fun, casual, and reassuring to parents.**
-- **Write to one parent, not an audience.** "Your kid," not "your children."
+- **Fun, casual, and reassuring.**
+- **Write to one person, not an audience.** To a parent, that means "your kid,"
+  not "your children."
 - **No AI tells.** No "delve," no "it's not just X, it's Y," no "in today's
   world," no "whether you're a beginner or a seasoned pro," no three-item lists
   in every paragraph, no em dashes standing in for real punctuation.
 
 ## Who is reading
 
-A parent of a 5 to 14 year old who has never skated. They arrive with two
-fears, usually unspoken:
+Ramp Up speaks to everyone in the hub: parents, would-be coaches, and schools,
+camps, and PE teachers. (Christine, 2026-12-30.) Pick one of them before you
+write, and answer the worry they came in with.
+
+**Parents.** Their kid is 5 to 14 and has never skated. They have two worries,
+usually unspoken:
 
 1. We don't own a skateboard and I don't want to buy one for something they'll
    quit in a week.
 2. This looks dangerous.
 
-Every page answers both without waiting to be asked.
+Every page for Lancaster parents answers both without waiting to be asked.
 
-They are not skaters. Assume no vocabulary. Explain any skate term on first
-use, in the sentence, not in a glossary link. See `terminology.md`.
+**Would-be coaches.** They skated as a kid, or they just like working with kids.
+Their worry: "I'm not a good enough skater." The answer: if you can ride, turn,
+and stop, you're good. [proposed]
+
+**Schools, camps, and PE teachers.** They want this for their kids. Their worry:
+"Where would we even start?" The answer: with six lessons, ready to run, on a
+basketball court or a quiet parking lot. [proposed]
+
+### The brand in two lines
+
+"Any kid can learn to skate. Anyone can learn to teach them." This is the
+decided hub home headline. Using it as the main line for the whole brand is
+[proposed]. "Never touched a board? Perfect." is still the line for parents.
+
+### Skate words
+
+Most parents and teachers are not skaters. Assume no vocabulary. Explain any skate
+term on first use, in the sentence, not in a glossary link. See
+`terminology.md`.
 
 ## What good sounds like
 

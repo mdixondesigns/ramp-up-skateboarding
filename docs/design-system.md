@@ -1,3 +1,9 @@
+> **History, not current rules.** This is the original website handoff. For
+> current visual rules, read `docs/kb/brand-guide.md`. For exact values, read
+> `src/styles/tokens.css`. Some facts below are wrong: Ramp Up is a for-profit
+> business, not a nonprofit, families bring their own helmets, and we do not
+> publish a board count.
+
 # Handoff: Ramp Up Skateboarding — website redesign (Home, Parent Resources, Article)
 
 ## Overview
