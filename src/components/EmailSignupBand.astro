@@ -1,5 +1,5 @@
 ---
-import SignupForm, { type SignupQuestion } from "./SignupForm.astro";
+import SignupForm from "./SignupForm.astro";
 
 /**
  * The yellow "Join the movement" block. Appears at the foot of every designed
@@ -13,10 +13,11 @@ interface Props {
   buttonLabel?: string;
   /** Shown in place of the form once someone signs up. */
   successMessage?: string;
-  /** Ask for a first name as well as an email. */
-  askName?: boolean;
-  /** Optional dropdown questions, passed straight to SignupForm. */
-  questions?: SignupQuestion[];
+  /**
+   * Id of a FlipDialog on the page. Swaps the form for a button that opens it,
+   * for pages where every signup should be the same popup.
+   */
+  opens?: string;
 }
 
 const {
@@ -25,8 +26,7 @@ const {
   id = "join",
   buttonLabel,
   successMessage,
-  askName,
-  questions,
+  opens,
 } = Astro.props;
 ---
 
@@ -39,9 +39,18 @@ const {
     <h2>{heading}</h2>
     <p class="band-body">{body}</p>
 
-    <SignupForm id={id} buttonLabel={buttonLabel} successMessage={successMessage} askName={askName} questions={questions} />
-
-    <p class="fine-print">We never share your address. Unsubscribe any time.</p>
+    {
+      opens ? (
+        <a class="button button--ink" href="/contact" data-flip-open={opens}>
+          {buttonLabel}
+        </a>
+      ) : (
+        <>
+          <SignupForm id={id} buttonLabel={buttonLabel} successMessage={successMessage} />
+          <p class="fine-print">We never share your address. Unsubscribe any time.</p>
+        </>
+      )
+    }
   </div>
 </section>
 

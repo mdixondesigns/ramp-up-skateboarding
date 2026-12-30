@@ -1,0 +1,15 @@
+---
+import FlipDialog from "../../components/FlipDialog.astro";
+import SignupForm from "../../components/SignupForm.astro";
+
+export const meta = {
+  title: "Flip dialog",
+  group: "Sections",
+  description: "A popup that kickflips into place. Press the button to see it land.",
+};
+---
+
+<p><a class="button button--primary" href="#" data-flip-open="demo">Get the playbook</a></p>
+<FlipDialog id="demo" heading="Get it free">
+  <SignupForm id="demo-form" askName buttonLabel="Send me the free playbook" />
+</FlipDialog>

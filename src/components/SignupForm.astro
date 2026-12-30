@@ -17,7 +17,7 @@ interface Props {
   buttonLabel?: string;
   /** Shown in place of the form once someone signs up. */
   successMessage?: string;
-  /** Ask for a first name as well as an email. */
+  /** Ask for a first name as well as an email. Both are then required. */
   askName?: boolean;
   /** Optional dropdown questions. Nobody has to answer them to sign up. */
   questions?: SignupQuestion[];
@@ -64,6 +64,7 @@ const {
             name="fields[name]"
             placeholder="First name"
             autocomplete="given-name"
+            required
           />
         </>
       )
@@ -96,6 +97,13 @@ const {
   <p class="success" data-signup-success hidden role="status">
     {successMessage}
   </p>
+  {
+    askName && (
+      <p class="error" data-signup-name-error hidden role="alert">
+        What's your first name? We need that one too.
+      </p>
+    )
+  }
   <p class="error" data-signup-error hidden role="alert">
     That doesn't look like an email address. Mind checking it?
   </p>
@@ -190,8 +198,19 @@ const {
     const success = wrap?.querySelector<HTMLElement>("[data-signup-success]");
     const error = wrap?.querySelector<HTMLElement>("[data-signup-error]");
     const input = form.querySelector<HTMLInputElement>("input[type=email]");
+    // Only on forms that ask for a name.
+    const nameError = wrap?.querySelector<HTMLElement>("[data-signup-name-error]");
+    const nameInput = form.querySelector<HTMLInputElement>("input[autocomplete=given-name]");
 
     form.addEventListener("submit", (event) => {
+      if (nameInput && !nameInput.value.trim()) {
+        event.preventDefault();
+        error?.setAttribute("hidden", "");
+        nameError?.removeAttribute("hidden");
+        nameInput.focus();
+        return;
+      }
+
       if (!input?.checkValidity() || !input.value.includes("@")) {
         // Only block the submit when the address is obviously wrong.
         event.preventDefault();
@@ -207,5 +226,6 @@ const {
     });
 
     input?.addEventListener("input", () => error?.setAttribute("hidden", ""));
+    nameInput?.addEventListener("input", () => nameError?.setAttribute("hidden", ""));
   }
 </script>
