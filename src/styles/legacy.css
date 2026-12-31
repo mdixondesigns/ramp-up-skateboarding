@@ -11,10 +11,10 @@
  */
 
 .placeholder-photo {
-  background: var(--paper-alt);
+  background: var(--paper);
   border: 1px dashed var(--rule-light-strong);
   color: var(--ink-55);
-  border-radius: var(--r-card);
+  border-radius: var(--r-box);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -156,20 +156,4 @@ main > section:not([class]) > .container > .lede {
  */
 main > section:not([class]) > .container > :is(h1, h2, h3) {
   max-width: 28ch;
-}
-
-/*
- * Inline links, wearing the design system's yellow underline. Without it these
- * pages render links in the body color with no underline at all. There is
- * nothing to tell a reader they are links.
- */
-main > section:not([class]) :is(p, li) a:not(.button) {
-  font-weight: 700;
-  border-bottom: 3px solid var(--yellow);
-  padding-bottom: 1px;
-  transition: color var(--dur) var(--ease);
-}
-
-main > section:not([class]) :is(p, li) a:not(.button):hover {
-  color: var(--ink-70);
 }

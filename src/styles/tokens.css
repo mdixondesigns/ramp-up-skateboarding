@@ -8,15 +8,13 @@
 :root {
   /* ---- Surfaces ---- */
   --paper: #fafaf8;
-  --paper-alt: #f3f1ec;
   --white: #ffffff;
   --ink: #2e2a28;
-  --ink-deep: #232120;
 
   /* ---- Text ---- */
   --ink-70: #56504a; /* secondary body on light */
   --ink-55: #79726a; /* captions, tertiary meta */
-  --ink-50: #6e675f; /* eyebrow labels on light */
+  --ink-50: #6e675f; /* small labels on light */
   --cream: #f5f2ee; /* text on dark */
   --cream-dim: #ddd8d2; /* body on dark */
   --cream-dimmer: #bab3ab; /* tertiary on dark */
@@ -27,7 +25,6 @@
   --cyan: #6ee0f2;
   --pink: #ef87a6;
   --green: #63dd86;
-  --gold: #c6a24a;
 
   /*
    * Brand hues fail contrast as text on light backgrounds. These darkened
@@ -78,17 +75,12 @@
   --section-y: 84px;
 
   /* ---- Shape ---- */
-  --r-block: 44px; /* big inset blocks */
-  --r-photo: 36px; /* big photo cards */
-  --r-card: 28px;
-  --r-card-sm: 26px;
-  --r-row: 22px; /* list rows, inset panels */
-  --r-tile: 20px; /* partner tiles */
-  --r-pill: 999px;
+  --r-box: 22px; /* every box, card, photo, and list row */
+  --r-pill: 999px; /* buttons and tags */
 
   --shadow-card: 0 1px 0 rgba(46, 42, 40, 0.08), 0 12px 28px rgba(46, 42, 40, 0.05);
   --shadow-row: 0 10px 24px rgba(46, 42, 40, 0.05);
-  --shadow-card-hover: 0 1px 0 rgba(46, 42, 40, 0.08), 0 18px 38px rgba(46, 42, 40, 0.1);
+  --shadow-card-hover: 0 1px 0 rgba(46, 42, 40, 0.08), 0 22px 44px rgba(46, 42, 40, 0.18);
 
   /* ---- Motion ---- */
   --ease: cubic-bezier(0.2, 0, 0.2, 1);
@@ -103,7 +95,6 @@
   :root {
     --gutter: 32px;
     --inset: 20px;
-    --r-block: 28px;
     --section-y: 64px;
   }
 }

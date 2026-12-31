@@ -71,7 +71,6 @@ const tocColors = ["var(--cyan)", "var(--pink)", "var(--yellow)", "var(--green)"
       pattern="blocks"
       opacity={0.35}
       mask="linear-gradient(200deg, #000 0%, #000 22%, transparent 58%)"
-      parallax={0.22}
     />
 
     <div class="hero-content">
@@ -101,14 +100,14 @@ const tocColors = ["var(--cyan)", "var(--pink)", "var(--yellow)", "var(--green)"
 
   {/* --------------------------------------------------------------- body */}
   <div class="container article-layout">
-    <article class="article">
+    <article class="article prose-links">
       <Content />
     </article>
 
     <aside class="sidebar">
       {
         toc.length > 0 && (
-          <nav class="toc card" aria-label="In this guide">
+          <nav class="toc" aria-label="In this guide">
             <p class="toc-head">In this guide</p>
             <div class="toc-links">
               {toc.map((item, i) => (
@@ -129,7 +128,7 @@ const tocColors = ["var(--cyan)", "var(--pink)", "var(--yellow)", "var(--green)"
           <div class="short-version on-dark">
             <h2>The short version</h2>
             <p>{shortVersion}</p>
-            <a class="short-cta" href="/parent-resources">
+            <a class="button button--primary short-cta" href="/parent-resources">
               More parent guides
             </a>
           </div>
@@ -299,23 +298,6 @@ const tocColors = ["var(--cyan)", "var(--pink)", "var(--yellow)", "var(--green)"
     margin-bottom: 10px;
   }
 
-  /*
-   * Prose links only. Body components put real buttons in the article (the
-   * inline CTA's pill, for one) and this rule was landing a yellow underline
-   * across the bottom of them and replacing their 16px bottom padding with
-   * 1px, which left the label sitting low in a lopsided pill.
-   */
-  .article :global(a:not(.button)) {
-    font-weight: 700;
-    border-bottom: 3px solid var(--yellow);
-    padding-bottom: 1px;
-    transition: color var(--dur) var(--ease);
-  }
-
-  .article :global(a:not(.button):hover) {
-    color: var(--ink-70);
-  }
-
   .article :global(strong) {
     font-weight: 700;
   }
@@ -330,7 +312,9 @@ const tocColors = ["var(--cyan)", "var(--pink)", "var(--yellow)", "var(--green)"
   }
 
   .toc {
-    border-radius: var(--r-card-sm);
+    background: var(--white);
+    box-shadow: var(--shadow-card);
+    border-radius: var(--r-box);
     padding: 26px 28px;
   }
 
@@ -363,7 +347,7 @@ const tocColors = ["var(--cyan)", "var(--pink)", "var(--yellow)", "var(--green)"
 
   .short-version {
     background: var(--ink);
-    border-radius: var(--r-card-sm);
+    border-radius: var(--r-box);
     padding: 28px;
   }
 
@@ -381,18 +365,8 @@ const tocColors = ["var(--cyan)", "var(--pink)", "var(--yellow)", "var(--green)"
   }
 
   .short-cta {
-    display: inline-block;
-    background: var(--yellow);
-    color: var(--ink);
-    font-weight: 700;
     font-size: 15px;
     padding: 12px 22px;
-    border-radius: var(--r-pill);
-    transition: background var(--dur) var(--ease);
-  }
-
-  .short-cta:hover {
-    background: #e2a92f;
   }
 
   /*

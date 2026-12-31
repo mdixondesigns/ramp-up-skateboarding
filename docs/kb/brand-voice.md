@@ -1,5 +1,9 @@
 # Brand voice
 
+> **Being rewritten.** Christine is not happy with this voice yet (2026-12-30).
+> The plan: Christine writes some real copy, then we work out the rules from it.
+> Until then, use this file with care and don't add new sample lines to it.
+
 How everything on this site should sound. Read this before writing any copy.
 
 ## The rules
@@ -10,7 +14,8 @@ How everything on this site should sound. Read this before writing any copy.
 - **Fun, casual, and reassuring.**
 - **Write to one person, not an audience.** To a parent, that means "your kid,"
   not "your children."
-- **No AI tells.** No "delve," no "it's not just X, it's Y," no "in today's
+- **Don't sound like AI.** This list is a start. Christine wants to build it out
+  together. (2026-12-30) No "delve," no "it's not just X, it's Y," no "in today's
   world," no "whether you're a beginner or a seasoned pro," no three-item lists
   in every paragraph, no em dashes standing in for real punctuation.
 
@@ -37,11 +42,22 @@ and stop, you're good. [proposed]
 "Where would we even start?" The answer: with six lessons, ready to run, on a
 basketball court or a quiet parking lot. [proposed]
 
-### The brand in two lines
+### What the whole brand is about
 
-"Any kid can learn to skate. Anyone can learn to teach them." This is the
-decided hub home headline. Using it as the main line for the whole brand is
-[proposed]. "Never touched a board? Perfect." is still the line for parents.
+Save the world with skateboarding. The mission is to give kids the best
+childhood they can have, one that sets them up with friends, confidence, and
+soft skills. (Christine, 2026-12-30)
+
+The brand book says it this way [proposed]: "We want to give kids the best
+childhood they can have. Skateboarding helps them make friends, feel confident,
+and learn skills they'll use for life."
+
+"Any kid can learn to skate. Anyone can learn to teach them." is the decided
+headline for the hub home page. It is not the line for the whole brand.
+
+**Don't use "Never touched a board? Perfect."** or lines built like it: a short
+question, then a one-word answer. Christine doesn't like it (2026-12-30). It is
+still the headline on `/lancaster/` until there is a new one.
 
 ### Skate words
 
@@ -53,8 +69,9 @@ term on first use, in the sentence, not in a glossary link. See
 
 Real lines already on the site, kept here as reference:
 
-- "Never touched a board? Perfect."
 - "We bring the boards. Yours to borrow."
+- "You bring the helmet. We'll bring everything else." (Christine, 2026-12-31. Not on
+  the site yet. We have no pads to lend, so say "Pads are up to you" close by.)
 - "Then you spent a Saturday morning outside and it cost you nothing."
 - "Good. Skateboarding has no bench and no scoreboard."
 - "A friendly door, not a form wall."
@@ -70,7 +87,7 @@ unflattering is what makes everything else believable. Do not polish honesty out
 - "Certified and background-checked" with nothing concrete behind it
 - "Unlock your child's potential"
 - "We are passionate about empowering youth"
-- Any sentence a parks department could have written
+- Any sentence that any other kids' program could have written
 
 ## Specificity beats warmth
 

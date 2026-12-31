@@ -5,9 +5,7 @@ import { partners } from "../data/partners";
 
 <section class="section partners">
   <div class="container">
-    <p class="eyebrow centered">
-      Schools, boroughs, rec centers and local partners we've worked with
-    </p>
+    <h2>Schools, boroughs, rec centers and local partners we've worked with</h2>
 
     <ul class="tiles">
       {
@@ -32,9 +30,10 @@ import { partners } from "../data/partners";
     padding-block: 76px;
   }
 
-  .centered {
+  h2 {
+    font-size: var(--step-h3);
     text-align: center;
-    margin-bottom: 28px;
+    margin: 0 0 36px;
   }
 
   .tiles {
@@ -48,7 +47,7 @@ import { partners } from "../data/partners";
 
   .tile {
     height: 116px;
-    border-radius: var(--r-tile);
+    border-radius: var(--r-box);
     background: var(--white);
     border: 1px solid var(--rule-tile);
     display: flex;

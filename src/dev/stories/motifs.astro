@@ -36,7 +36,7 @@ const portraits = ["a", "b", "c", "coach"] as const;
       {
         capTextures.map((texture, i) => (
           <div class="card cap-card">
-            <CardCap color={capColors[i]} texture={texture} height={62} bleed={24} />
+            <CardCap color={capColors[i]} texture={texture} number={i + 1} bleed={24} />
             <p>{texture}</p>
           </div>
         ))
@@ -90,6 +90,7 @@ const portraits = ["a", "b", "c", "coach"] as const;
     font-size: 15px;
     font-weight: 700;
     color: var(--ink-70);
-    margin: 18px 0 0;
+    margin: 0;
+    text-align: center;
   }
 </style>

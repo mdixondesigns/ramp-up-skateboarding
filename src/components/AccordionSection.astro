@@ -17,7 +17,6 @@ interface Item {
 }
 
 interface Props {
-  eyebrow?: string;
   heading?: string;
   sub?: string;
   items: Item[];
@@ -28,17 +27,14 @@ interface Props {
    * which browsers without support simply ignore. Leaving rows independent.
    */
   single?: boolean;
-  background?: "paper" | "alt";
 }
 
 const {
-  eyebrow,
   heading,
   sub,
   items,
   openFirst = false,
   single = false,
-  background = "paper",
 } = Astro.props;
 
 /*
@@ -54,12 +50,11 @@ const groupName = single
   : undefined;
 ---
 
-<section class:list={["section", { "section--alt": background === "alt" }]}>
+<section class="section">
   <div class="container">
     {
-      (eyebrow || heading || sub) && (
+      (heading || sub) && (
         <header class="head">
-          {eyebrow && <p class="eyebrow">{eyebrow}</p>}
           {heading && <h2>{heading}</h2>}
           {sub && <p class="sub">{sub}</p>}
         </header>
@@ -110,13 +105,8 @@ const groupName = single
 
   .row {
     background: var(--white);
-    border-radius: var(--r-row);
+    border-radius: var(--r-box);
     box-shadow: var(--shadow-row);
-  }
-
-  /* On paper-alt the white rows need an edge, or they float. */
-  .section--alt .row {
-    border: 1px solid var(--rule-light);
   }
 
   summary {
@@ -127,7 +117,7 @@ const groupName = single
     padding: 22px 28px;
     cursor: pointer;
     list-style: none;
-    border-radius: var(--r-row);
+    border-radius: var(--r-box);
   }
 
   /* Safari draws its own triangle unless this is removed too. */

@@ -9,7 +9,6 @@ import StatBand from "../../components/StatBand.astro";
 >
   <section>
     <div class="container">
-      <p class="eyebrow">About &rsaquo; Ramp Up History</p>
       <h1>It started with a question: do we even need a skate shop?</h1>
 
       <p>
@@ -43,7 +42,6 @@ import StatBand from "../../components/StatBand.astro";
   </section>
 
   <StatBand
-    eyebrow="Growth so far"
     heading="From one van to four hundred kids a year"
     stats={[
       { value: "90", label: "skaters served in 2023" },
@@ -53,11 +51,11 @@ import StatBand from "../../components/StatBand.astro";
     note="Every one of them on a board we brought."
   />
 
-  <section class="closing">
+  <section class="closing prose-links">
     <div class="container">
       <p>
         Ramp Up has enjoyed steady growth from that moment forward. Our
-        ambitions are epic, and we&rsquo;re just getting started.
+        ambitions are epic, and we&rsquo;re just getting started.{" "}
         <a href="/lancaster/programs">New sessions and locations</a> keep opening up as
         the movement grows.
       </p>
@@ -77,16 +75,6 @@ import StatBand from "../../components/StatBand.astro";
    */
   .closing {
     padding-bottom: var(--section-y);
-  }
-
-  /*
-   * This section carries a class, so the legacy stylesheet's inline-link rule
-   * doesn't reach it. Same treatment, stated locally.
-   */
-  .closing a:not(.button) {
-    font-weight: 700;
-    border-bottom: 3px solid var(--yellow);
-    padding-bottom: 1px;
   }
 
   .closing p:last-child {

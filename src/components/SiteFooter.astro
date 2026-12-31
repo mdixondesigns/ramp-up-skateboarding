@@ -1,6 +1,5 @@
 ---
-import { Image } from "astro:assets";
-import logo from "../assets/brand/ramp-up-logo.png";
+import logo from "../assets/brand/ramp-up-logo-white-wheels.svg";
 import { footerColumns } from "../data/navigation";
 import PlyStripe from "./PlyStripe.astro";
 import PatternOverlay from "./PatternOverlay.astro";
@@ -19,7 +18,7 @@ const year = new Date().getFullYear();
   <div class="footer-inner">
     <div class="footer-grid">
       <div>
-        <Image src={logo} alt="Ramp Up" height={92} densities={[1, 2]} class="footer-logo" />
+        <img src={logo.src} alt="Ramp Up" width={78} height={92} class="footer-logo" loading="lazy" />
         <p class="blurb">
           Mobile youth skateboarding programs across the Greater Lancaster area.
         </p>
@@ -44,7 +43,7 @@ const year = new Date().getFullYear();
 <style>
   .site-footer {
     position: relative;
-    background: var(--ink-deep);
+    background: var(--ink);
     overflow: hidden;
   }
 

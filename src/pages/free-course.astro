@@ -225,9 +225,9 @@ const faqs = [
   </section>
 
   {/* ----------------------------------------------------------- 3. vision */}
-  <section class="section section--alt">
+  <section class="section">
     <div class="container split">
-      <div class="photo">
+      <div class="photo zooms">
         <Image
           src={visionPhoto}
           alt="Four kids in helmets and pads standing with their skateboards and talking"
@@ -300,7 +300,7 @@ const faqs = [
     nobody has measured whether this course lowers them. See "The first week"
     in docs/kb/operations.md before editing.
   */}
-  <section class="section section--alt safety-section">
+  <section class="section safety-section">
     <div class="container">
       <DraftTag>
         Open the source link and check the number. Mike to confirm the two
@@ -350,7 +350,7 @@ const faqs = [
     <div class="block-dark on-dark">
       <div class="value-grid">
         <div>
-          <p class="eyebrow">What you get, free</p>
+          <h2 class="value-head">What you get, free</h2>
           <ul class="included">
             {
               included.map((item, i) => (
@@ -363,7 +363,7 @@ const faqs = [
           </ul>
         </div>
         <div>
-          <p class="eyebrow">What it cost us to figure out</p>
+          <h2 class="value-head">What it cost us to figure out</h2>
           <p class="cost">
             Three years, hundreds of classes, and a first year where I lost
             money.
@@ -440,7 +440,7 @@ const faqs = [
   </section>
 
   {/* ------------------------------------------------ 13. myths, then FAQ */}
-  <section class="section section--alt">
+  <section class="section">
     <div class="container">
       <h2 class="centered">Three things that stop people</h2>
       <DraftTag>Mike to confirm "a few hundred dollars" to get started.</DraftTag>
@@ -555,7 +555,7 @@ const faqs = [
     position: relative;
     max-width: 860px;
     margin-inline: auto;
-    border-radius: var(--r-photo);
+    border-radius: var(--r-box);
     overflow: hidden;
     aspect-ratio: 16 / 9;
   }
@@ -601,7 +601,7 @@ const faqs = [
   }
 
   .photo {
-    border-radius: var(--r-photo);
+    border-radius: var(--r-box);
     overflow: hidden;
     aspect-ratio: 4 / 3;
   }
@@ -620,7 +620,7 @@ const faqs = [
   }
 
   .proof {
-    background: var(--ink-deep);
+    background: var(--ink);
   }
 
   /* ---------------------------------------------------------------- safety */
@@ -633,7 +633,7 @@ const faqs = [
 
   .safety-stat {
     background: var(--cyan);
-    border-radius: var(--r-photo);
+    border-radius: var(--r-box);
     padding: 44px 36px;
   }
 
@@ -659,7 +659,8 @@ const faqs = [
 
   .source .link-underline {
     font-size: inherit;
-    border-color: var(--ink);
+    --link-line: var(--ink);
+    --link-over: var(--paper);
   }
 
   @media (max-width: 860px) {
@@ -731,6 +732,10 @@ const faqs = [
     grid-template-columns: 1fr 1fr;
     gap: 56px;
     align-items: center;
+  }
+
+  .value-head {
+    font-size: var(--step-h2-sub);
   }
 
   .included {

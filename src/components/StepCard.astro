@@ -3,7 +3,6 @@ import CardCap from "./CardCap.astro";
 
 /**
  * Numbered card for "What a first day actually looks like".
- * The number sits in a white circle straddling the cap's bottom edge.
  */
 interface Props {
   number: number;
@@ -16,11 +15,7 @@ const { number, title, color, texture } = Astro.props;
 ---
 
 <div class="step card">
-  <CardCap color={color} texture={texture} height={78} bleed={34}>
-    <span class="badge" aria-hidden="true">
-      <span class="badge-inner" style={`background: ${color};`}>{number}</span>
-    </span>
-  </CardCap>
+  <CardCap color={color} texture={texture} number={number} bleed={34} />
 
   <h3>{title}</h3>
   <p><slot /></p>
@@ -32,39 +27,10 @@ const { number, title, color, texture } = Astro.props;
     text-align: center;
   }
 
-  /* Overlaps the cap's bottom edge by 38px. */
-  .badge {
-    position: absolute;
-    left: 50%;
-    bottom: -38px;
-    transform: translateX(-50%);
-    width: 80px;
-    height: 80px;
-    border-radius: 50%;
-    background: var(--white);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .badge-inner {
-    width: 52px;
-    height: 52px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: 27px;
-    color: var(--ink);
-  }
-
-  /* Clears the badge, which hangs below the cap. */
   h3 {
     font-size: var(--step-h3);
     font-weight: 700;
-    margin: 54px 0 10px;
+    margin: 0 0 12px;
   }
 
   p {

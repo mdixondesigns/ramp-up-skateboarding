@@ -31,7 +31,9 @@ const { name, location, ages, blurb, image, imageAlt, price, length, registerUrl
 ---
 
 <article class="card session">
-  <Image src={image} alt={imageAlt} width={520} densities={[1, 2]} class="thumb" />
+  <div class="photo zooms">
+    <Image src={image} alt={imageAlt} width={520} densities={[1, 2]} class="thumb" />
+  </div>
 
   <div class="body">
     <p class="location">{location}</p>
@@ -60,6 +62,10 @@ const { name, location, ages, blurb, image, imageAlt, price, length, registerUrl
   .session {
     display: flex;
     flex-direction: column;
+  }
+
+  .photo {
+    overflow: hidden;
   }
 
   .session :global(.thumb) {

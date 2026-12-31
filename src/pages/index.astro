@@ -68,6 +68,8 @@ const audiences = [
     title: "Parents",
     body: "Your kid wants to skate? You can teach them, even if you've never ridden a board. We'll help you pick the right gear and take your first steps together.",
     color: "var(--green)",
+    // Heart
+    icon: "M12 20C5 15 3 11.500 3 8.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 9 1.500C21 11.500 19 15 12 20z",
     texture: "checker" as const,
     href: "/parent-resources",
     cta: "Read the parent guides",
@@ -77,6 +79,8 @@ const audiences = [
     body: "Love skating? Turn it into a side hustle that gives back to your community. Our free beginner course is all you need to get started.",
     color: "var(--cyan)",
     texture: "hatch" as const,
+    // Whistle
+    icon: "M10 9h11v4h-4.500a6 6 0 1 1-6.500-4zM10 6V3M6 7L4 5",
     href: courseHref,
     cta: "Start with the free course",
   },
@@ -85,6 +89,8 @@ const audiences = [
     body: "Ready to go the extra mile for your kids? See how other schools and camps made skating happen, from finding equipment grants to running their first class.",
     color: "var(--pink)",
     texture: "dots" as const,
+    // School
+    icon: "M3 20h18M5 20V11l7-5 7 5v9M10 20v-5h4v5M12 6V2h4",
     href: courseHref,
     cta: "Start with the free course",
   },
@@ -137,9 +143,9 @@ const audiences = [
   </div>
 
   {/* ------------------------------------------------------ what we believe */}
-  <section class="section section--alt">
+  <section class="section">
     <div class="container belief">
-      <div class="belief-photo">
+      <div class="belief-photo zooms">
         <Image
           src={beliefPhoto}
           alt="A boy in a yellow helmet crouching low on his skateboard to roll under a red limbo bar"
@@ -148,7 +154,6 @@ const audiences = [
         />
       </div>
       <div>
-        <p class="eyebrow">What we believe</p>
         <h2>The next chapter of skateboarding</h2>
         <p class="belief-body">
           Skating has always been for the misfits, the creative kids, the ones
@@ -172,13 +177,7 @@ const audiences = [
         {
           reasons.map((reason) => (
             <div class="card reason">
-              <CardCap color={reason.color} texture={reason.texture}>
-                <span class="badge" aria-hidden="true">
-                  <svg viewBox="0 0 24 24">
-                    <path d={reason.icon} />
-                  </svg>
-                </span>
-              </CardCap>
+              <CardCap color={reason.color} texture={reason.texture} icon={reason.icon} bleed={34} />
               <h3>{reason.title}</h3>
               <p>{reason.body}</p>
             </div>
@@ -208,8 +207,8 @@ const audiences = [
       <div class="grid grid--3 even">
         {
           audiences.map((audience) => (
-            <div class="card audience">
-              <CardCap color={audience.color} texture={audience.texture} height={44} bleed={30} />
+            <div class="card card--link audience">
+              <CardCap color={audience.color} texture={audience.texture} icon={audience.icon} bleed={30} />
               <h3>{audience.title}</h3>
               <p>{audience.body}</p>
               <a class="link-underline" href={audience.href}>{audience.cta}</a>
@@ -241,7 +240,7 @@ const audiences = [
 
   {/* ----------------------------------------------------------- home base */}
   <section class="inset home-base">
-    <div class="home-card on-dark">
+    <div class="home-card zooms on-dark">
       <Image
         src={homeBasePhoto}
         alt="Kids in helmets holding skateboards and listening to a coach in an indoor space with painted walls"
@@ -252,7 +251,6 @@ const audiences = [
       />
       <div class="home-scrim" aria-hidden="true"></div>
       <div class="home-content">
-        <p class="eyebrow">Home base</p>
         <h2>Where it all started</h2>
         <p class="home-body">
           Ramp Up was born in southeast Pennsylvania, and we still coach kids
@@ -372,7 +370,7 @@ const audiences = [
   }
 
   .belief-photo {
-    border-radius: var(--r-photo);
+    border-radius: var(--r-box);
     overflow: hidden;
     aspect-ratio: 1;
   }
@@ -411,32 +409,9 @@ const audiences = [
     text-align: center;
   }
 
-  .badge {
-    position: absolute;
-    left: 50%;
-    bottom: -38px;
-    transform: translateX(-50%);
-    width: 80px;
-    height: 80px;
-    border-radius: 50%;
-    background: var(--white);
-    display: grid;
-    place-items: center;
-  }
-
-  .badge svg {
-    width: 42px;
-    height: 42px;
-    fill: none;
-    stroke: var(--ink);
-    stroke-width: 2.4;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
   .reason h3 {
     font-size: var(--step-h3);
-    margin: 54px 0 10px;
+    margin: 0 0 12px;
   }
 
   .reason p,
@@ -454,8 +429,9 @@ const audiences = [
   .audience {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
     padding: 0 30px 34px;
+    text-align: center;
   }
 
   .audience :global(.cap) {
@@ -464,7 +440,7 @@ const audiences = [
 
   .audience h3 {
     font-size: var(--step-h3);
-    margin: 26px 0 10px;
+    margin: 0 0 12px;
   }
 
   .audience p {
@@ -510,7 +486,7 @@ const audiences = [
     min-height: 500px;
     display: flex;
     align-items: center;
-    border-radius: var(--r-photo);
+    border-radius: var(--r-box);
     overflow: hidden;
   }
 

@@ -7,7 +7,7 @@ import PatternOverlay from "./PatternOverlay.astro";
  *
  * Two tones. `dark` is the ink block from the design system and is the loud
  * one: use it when the numbers are the point of the page. `light` sits on
- * paper-alt and is for when the stats support the prose around them rather
+ * a white card and is for when the stats support the prose around them rather
  * than interrupting it.
  */
 interface Stat {
@@ -18,7 +18,6 @@ interface Stat {
 }
 
 interface Props {
-  eyebrow?: string;
   heading?: string;
   body?: string;
   stats: Stat[];
@@ -26,7 +25,7 @@ interface Props {
   note?: string;
 }
 
-const { eyebrow, heading, body, stats, tone = "dark", note } = Astro.props;
+const { heading, body, stats, tone = "dark", note } = Astro.props;
 
 const accents = ["var(--cyan)", "var(--pink)", "var(--yellow)", "var(--green)"];
 const isDark = tone === "dark";
@@ -46,9 +45,8 @@ const isDark = tone === "dark";
 
     <div class="inner">
       {
-        (eyebrow || heading || body) && (
+        (heading || body) && (
           <header class="head">
-            {eyebrow && <p class="eyebrow">{eyebrow}</p>}
             {heading && <h2>{heading}</h2>}
             {body && <p class="body">{body}</p>}
           </header>
@@ -83,7 +81,7 @@ const isDark = tone === "dark";
 
   .band {
     position: relative;
-    border-radius: var(--r-block);
+    border-radius: var(--r-box);
     padding: 72px var(--gutter);
     overflow: hidden;
   }
@@ -93,7 +91,8 @@ const isDark = tone === "dark";
   }
 
   .band--light {
-    background: var(--paper-alt);
+    background: var(--white);
+    box-shadow: var(--shadow-card);
   }
 
   .inner {

@@ -10,8 +10,7 @@
  * and keeping the page behind it out of reach. People who ask their device for
  * less motion get it with no flip.
  */
-import { Image } from "astro:assets";
-import logo from "../assets/brand/ramp-up-logo.png";
+import logo from "../assets/brand/ramp-up-logo-white-wheels.svg";
 import PlyStripe from "./PlyStripe.astro";
 import WheelDot from "./WheelDot.astro";
 
@@ -39,7 +38,7 @@ const { id, heading } = Astro.props;
 
     <div class="underside" aria-hidden="true">
       <div class="truck"><WheelDot color="var(--cyan)" size={46} /><WheelDot color="var(--cyan)" size={46} /></div>
-      <Image src={logo} alt="" height={150} densities={[1, 2]} loading="eager" />
+      <img src={logo.src} alt="" width={128} height={150} />
       <div class="truck"><WheelDot color="var(--pink)" size={46} /><WheelDot color="var(--pink)" size={46} /></div>
     </div>
   </div>
@@ -71,7 +70,7 @@ const { id, heading } = Astro.props;
 
   .front,
   .underside {
-    border-radius: var(--r-photo);
+    border-radius: var(--r-box);
     overflow: hidden;
     backface-visibility: hidden;
   }

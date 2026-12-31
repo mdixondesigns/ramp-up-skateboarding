@@ -23,7 +23,6 @@ interface Slice {
 }
 
 interface Props {
-  eyebrow?: string;
   heading?: string;
   body?: string;
   items: Slice[];
@@ -33,18 +32,15 @@ interface Props {
   note?: string;
   /** Anchor, for linking to this section from another page. */
   id?: string;
-  background?: "paper" | "alt";
 }
 
 const {
-  eyebrow,
   heading,
   body,
   items,
   centerLabel = "given back",
   note,
   id,
-  background = "alt",
 } = Astro.props;
 
 /*
@@ -120,12 +116,11 @@ const segments = items.map((item, i) => {
 const totalLabel = money.format(total);
 ---
 
-<section id={id} class:list={["section giving", { "section--alt": background === "alt" }]}>
+<section id={id} class="section giving">
   <div class="container">
     {
-      (eyebrow || heading || body) && (
+      (heading || body) && (
         <header class="head">
-          {eyebrow && <p class="eyebrow">{eyebrow}</p>}
           {heading && <h2>{heading}</h2>}
           {body && <p class="head-body">{body}</p>}
         </header>
@@ -355,7 +350,7 @@ const totalLabel = money.format(total);
     text-align: left;
     background: transparent;
     border: 0;
-    border-radius: 14px;
+    border-radius: var(--r-box);
     padding: 14px 16px;
     cursor: pointer;
     transition: background var(--dur) var(--ease);
