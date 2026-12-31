@@ -74,12 +74,12 @@ const pillars = [
     <div class="hero-scrim" aria-hidden="true"></div>
 
     <div class="hero-content">
+      <h1>Never touched a board? Perfect.</h1>
+
       <p class="location-pill">
         <WheelDot color="var(--cyan)" size={22} />
         <span>Greater Lancaster, PA &middot; Ages 5&ndash;14</span>
       </p>
-
-      <h1>Never touched a board? Perfect.</h1>
 
       <p class="hero-lede">
         Most kids at our clinics have never stood on a skateboard before. We
@@ -125,7 +125,7 @@ const pillars = [
 
   {/* -------------------------------------------------------- gear callout */}
   <section class="inset gear-section">
-    <div class="gear-card on-dark">
+    <div class="gear-card zooms on-dark">
       <Image
         src={gearPhoto}
         alt="A line of young skaters waiting their turn at a clinic"
@@ -137,7 +137,6 @@ const pillars = [
       <div class="gear-scrim" aria-hidden="true"></div>
 
       <div class="gear-content">
-        <p class="eyebrow">Boards included</p>
         <h2>We bring the boards. Yours to borrow.</h2>
         <p class="gear-body">
           A board for every kid, sized to them, so there's nothing to buy before
@@ -164,7 +163,6 @@ const pillars = [
 
       <div class="philosophy-grid">
         <div>
-          <p class="eyebrow">The Ramp Up experience</p>
           <h2>Resilience, confidence, and creative expression</h2>
           <p class="philosophy-body">
             Our mobile format lets us meet communities where they are, and gives
@@ -188,7 +186,7 @@ const pillars = [
   </section>
 
   {/* ---------------------------------------------------------- next clinics */}
-  <section class="section section--alt clinics">
+  <section class="section clinics">
     {/*
       Six decorative parallax shapes, clipped by the section's overflow.
       Purely atmospheric. Aria-hidden and skipped under reduced motion.
@@ -229,7 +227,6 @@ const pillars = [
   <VideoFeature
     videoId="eaulmma259M"
     videoTitle="Buzz About Ramp Up Skateboarding"
-    eyebrow="Listen in"
     heading="Hear Coach Mike on the Buzz About Podcast"
     body="Take a deep dive into Ramp Up: what we do, how it works, and where we're going."
   />
@@ -274,11 +271,9 @@ const pillars = [
     border: 1px solid rgba(250, 250, 248, 0.22);
     border-radius: var(--r-pill);
     padding: 8px 18px 8px 10px;
-    margin: 0 0 24px;
-    font-size: 14px;
+    margin: 0 0 20px;
+    font-size: 16px;
     font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
     color: var(--cream);
   }
 
@@ -317,7 +312,7 @@ const pillars = [
 
   @media (max-width: 640px) {
     .hero {
-      height: 520px;
+      height: 620px;
     }
 
     /* The left-to-right scrim can't cover a narrow screen; go bottom-up. */
@@ -357,7 +352,7 @@ const pillars = [
   .gear-card {
     position: relative;
     height: 560px;
-    border-radius: var(--r-photo);
+    border-radius: var(--r-box);
     overflow: hidden;
   }
 
@@ -525,7 +520,7 @@ const pillars = [
     height: 130px;
     border-top-left-radius: 260px;
     border-top-right-radius: 260px;
-    background: var(--gold);
+    background: var(--cyan);
     opacity: 0.16;
   }
 

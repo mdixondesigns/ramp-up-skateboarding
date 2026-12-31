@@ -10,7 +10,7 @@
  *     title: "Stat band",
  *     group: "Sections",
  *     description: "Both tones, with and without a heading.",
- *     background: "alt",   // paper | alt | ink. The canvas it looks right on
+ *     background: "ink",   // paper | ink. The canvas it looks right on
  *     width: "1280",       // full | 1280 | 768 | 375. A sensible opening width
  *     order: 2,            // position within its group
  *   };
@@ -33,7 +33,7 @@ export interface StoryMeta {
   title?: string;
   group?: string;
   description?: string;
-  background?: "paper" | "alt" | "ink";
+  background?: "paper" | "ink";
   width?: "full" | "1280" | "768" | "375";
   order?: number;
 }

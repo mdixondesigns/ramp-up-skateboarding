@@ -13,40 +13,47 @@ interface Props {
   opacity?: number;
   /** CSS mask-image. Fades the pattern so it never competes with text. */
   mask?: string;
-  /** Scroll-parallax speed; omit for a static layer. */
+  /** How fast it drifts as you scroll. 0 holds it still. */
   parallax?: number;
   class?: string;
 }
 
-const { pattern, opacity = 0.4, mask, parallax, class: className } = Astro.props;
+const { pattern, opacity = 0.4, mask, parallax = 2.1, class: className } = Astro.props;
 
 const size = pattern === "blocks" ? "415.68px 360px" : "400px 380px";
-// The blocks pattern is oversized vertically so parallax never exposes an edge.
-const inset = parallax ? "-18% 0" : "0";
 ---
 
+{/* The mask stays put and only the drawing drifts, so the fade never slides over the words. */}
 <div
   class:list={["pattern", className]}
   aria-hidden="true"
-  data-parallax={parallax}
   style={{
     "--pattern-url": `url('/skatepark-${pattern}.svg')`,
     "--pattern-size": size,
     "--pattern-opacity": opacity,
-    "--pattern-inset": inset,
     "mask-image": mask,
-    "will-change": parallax ? "transform" : undefined,
   }}
 >
+  <div class="drawing" data-parallax={parallax || undefined}></div>
 </div>
 
 <style>
   .pattern {
     position: absolute;
-    inset: var(--pattern-inset);
-    background-image: var(--pattern-url);
-    background-size: var(--pattern-size);
+    inset: 0;
+    overflow: hidden;
     opacity: var(--pattern-opacity);
     pointer-events: none;
+  }
+
+  /*
+   * Taller than its frame by 320px each way, so the drift never shows an edge.
+   * At 2.1 the script moves it about a quarter of the distance scrolled.
+   */
+  .drawing {
+    position: absolute;
+    inset: -320px 0;
+    background-image: var(--pattern-url);
+    background-size: var(--pattern-size);
   }
 </style>

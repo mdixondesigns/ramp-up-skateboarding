@@ -20,24 +20,32 @@ const quickAnswers = [
     answer: "A helmet, closed-toe sneakers, and long pants if you have them.",
     color: "var(--cyan)",
     texture: "dots" as const,
+    // Shirt
+    icon: "M8 4L3 8l2.500 3.500L7 10.500V20h10v-9.500l1.500 1L21 8l-5-4a4 4 0 0 1-8 0z",
   },
   {
     question: "Do we bring a board?",
     answer: "No, we bring the boards, sized for every kid and free to borrow. Do bring a helmet.",
     color: "var(--pink)",
     texture: "hatch" as const,
+    // Skateboard
+    icon: "M2 9c2 0 2 3 5 3h10c3 0 3-3 5-3M7.500 15.500v1M16.500 15.500v1",
   },
   {
     question: "Is it actually safe?",
     answer: "Helmets are required every session, beginners start on boards with the wheels locked, and one coach never has more than six kids.",
     color: "var(--yellow)",
     texture: "arcs" as const,
+    // Shield
+    icon: "M12 3l8 3v6c0 4.500-3.400 7.600-8 9-4.600-1.400-8-4.500-8-9V6z",
   },
   {
     question: "Do I stay and watch?",
     answer: "Please do. Bring a chair, cheer loudly, and let the coaches do the coaching.",
     color: "var(--green)",
     texture: "checker" as const,
+    // Eye
+    icon: "M2 12c3-5 6.500-7 10-7s7 2 10 7c-3 5-6.500 7-10 7s-7-2-10-7zM12 9.500v0a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5",
   },
 ];
 
@@ -90,11 +98,9 @@ const faqs = [
       pattern="blocks"
       opacity={0.42}
       mask="linear-gradient(255deg, #000 0%, #000 26%, transparent 62%)"
-      parallax={0.25}
     />
 
     <div class="container hero-inner">
-      <p class="eyebrow">Parent resources</p>
       <h1>Everything you were going to ask at drop-off</h1>
       <p class="hero-lede">
         Short, honest answers about gear, safety, cost, and what happens after
@@ -114,7 +120,7 @@ const faqs = [
         {
           quickAnswers.map((item) => (
             <div class="card answer-card">
-              <CardCap color={item.color} texture={item.texture} height={62} bleed={28} />
+              <CardCap color={item.color} texture={item.texture} icon={item.icon} bleed={28} />
               <h3>{item.question}</h3>
               <p>{item.answer}</p>
             </div>
@@ -128,7 +134,7 @@ const faqs = [
   {
     featuredGuide && (
       <section class="inset featured-section">
-        <a class="featured-card on-dark" href={`/parent-resources/${featuredGuide.id}`}>
+        <a class="featured-card zooms on-dark" href={`/parent-resources/${featuredGuide.id}`}>
           <Image
             src={featuredGuide.data.heroImage}
             alt={featuredGuide.data.heroAlt}
@@ -140,7 +146,6 @@ const faqs = [
           <div class="featured-scrim" aria-hidden="true" />
 
           <div class="featured-content">
-            <span class="start-here">Start here</span>
             <h2>{featuredGuide.data.title}</h2>
             <p class="featured-body">{featuredGuide.data.excerpt}</p>
             <span class="button button--paper button--sm">Read the guide</span>
@@ -241,14 +246,15 @@ const faqs = [
   }
 
   .answer-card {
-    border-radius: var(--r-card-sm);
+    border-radius: var(--r-box);
     padding: 0 28px 28px;
+    text-align: center;
   }
 
   .answer-card h3 {
     font-size: 22px;
     font-weight: 700;
-    margin: 24px 0 8px;
+    margin: 0 0 10px;
   }
 
   .answer-card p {
@@ -266,13 +272,8 @@ const faqs = [
     position: relative;
     display: block;
     height: 480px;
-    border-radius: var(--r-photo);
+    border-radius: var(--r-box);
     overflow: hidden;
-    transition: transform var(--dur) var(--ease);
-  }
-
-  .featured-card:hover {
-    transform: translateY(-2px);
   }
 
   .featured-scrim {
@@ -293,19 +294,6 @@ const faqs = [
     transform: translateY(-50%);
     width: min(540px, calc(100% - var(--gutter) * 2));
     color: var(--paper);
-  }
-
-  .start-here {
-    display: inline-block;
-    background: var(--yellow);
-    color: var(--ink);
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    padding: 7px 14px;
-    border-radius: var(--r-pill);
-    margin-bottom: 20px;
   }
 
   .featured-content h2 {
@@ -381,8 +369,9 @@ const faqs = [
   }
 
   .faq-card {
-    background: var(--paper-alt);
-    border-radius: 24px;
+    background: var(--white);
+    box-shadow: var(--shadow-row);
+    border-radius: var(--r-box);
     padding: 26px 30px;
   }
 

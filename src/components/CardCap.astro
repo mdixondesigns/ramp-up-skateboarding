@@ -1,6 +1,8 @@
 ---
 /**
- * The colored, textured band across the top edge of a card.
+ * The thin, textured band across the top edge of a card, with a circle cut into
+ * it that holds a number or an icon. The circle hangs below the band, so the
+ * cap keeps clear space under itself for whatever comes next.
  *
  * Relies on negative horizontal margins inside an `overflow: hidden` card, so
  * the parent card must supply its horizontal padding via the `bleed` prop.
@@ -8,7 +10,10 @@
 interface Props {
   color: string;
   texture: "dots" | "hatch" | "arcs" | "checker";
-  height?: number;
+  /** A number for the circle. Give this or `icon`. */
+  number?: number;
+  /** SVG path data on a 24 by 24 grid, drawn as a line icon in the circle. */
+  icon?: string;
   /** The parent card's horizontal padding, cancelled so the cap bleeds. */
   bleed?: number;
   class?: string;
@@ -17,7 +22,8 @@ interface Props {
 const {
   color,
   texture,
-  height = 78,
+  number,
+  icon,
   bleed = 34,
   class: className,
 } = Astro.props;
@@ -25,17 +31,76 @@ const {
 
 <div
   class:list={["cap", `cap--${texture}`, className]}
-  style={`--cap-color: ${color}; --cap-height: ${height}px; --cap-bleed: ${bleed}px;`}
+  style={`--cap-color: ${color}; --cap-bleed: ${bleed}px;`}
 >
-  <slot />
+  <span class="circle" aria-hidden="true">
+    <span class="circle-inner">
+      {icon ? <svg viewBox="0 0 24 24"><path d={icon} /></svg> : number}
+    </span>
+  </span>
 </div>
 
 <style>
   .cap {
     position: relative;
-    height: var(--cap-height);
-    margin-inline: calc(var(--cap-bleed) * -1);
+    height: 40px;
+    /* The circle hangs 34px below the band. */
+    margin: 0 calc(var(--cap-bleed) * -1) 48px;
     background-color: var(--cap-color);
+    transition: background-position 420ms var(--ease);
+  }
+
+  .circle {
+    position: absolute;
+    left: 50%;
+    bottom: -34px;
+    transform: translateX(-50%);
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: var(--white);
+    display: grid;
+    place-items: center;
+  }
+
+  .circle-inner {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--cap-color);
+    display: grid;
+    place-items: center;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 25px;
+    line-height: 1;
+    color: var(--ink);
+  }
+
+  .circle svg {
+    width: 28px;
+    height: 28px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* Point at the card and the texture slides. */
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    :global(.card:hover) > .cap--dots {
+      background-position: 28px 0;
+    }
+
+    :global(.card:hover) > .cap--hatch,
+    :global(.card:hover) > .cap--arcs {
+      background-position: 0 0;
+    }
+
+    :global(.card:hover) > .cap--checker {
+      background-position: 36px 0;
+    }
   }
 
   .cap--dots {
@@ -49,6 +114,9 @@ const {
       rgba(46, 42, 40, 0.14) 0 6px,
       transparent 6px 14px
     );
+    /* Wider than the card, so there is always more to slide into view. */
+    background-size: calc(100% + 40px) 100%;
+    background-position: -20px 0;
   }
 
   .cap--arcs {
@@ -57,6 +125,8 @@ const {
       transparent 0 16px,
       rgba(46, 42, 40, 0.16) 16px 19px
     );
+    background-size: calc(100% + 40px) 100%;
+    background-position: -20px 0;
   }
 
   .cap--checker {

@@ -15,13 +15,15 @@ const { title, excerpt, heroImage, heroAlt, readingTime } = guide.data;
 ---
 
 <a class="card guide-card" href={`/parent-resources/${guide.id}`}>
-  <Image
-    src={heroImage}
-    alt={heroAlt}
-    width={520}
-    densities={[1, 2]}
-    style={`height: ${imageHeight}px;`}
-  />
+  <div class="photo zooms">
+    <Image
+      src={heroImage}
+      alt={heroAlt}
+      width={520}
+      densities={[1, 2]}
+      style={`height: ${imageHeight}px;`}
+    />
+  </div>
 
   <div class="body">
     <h3>{title}</h3>
@@ -31,7 +33,11 @@ const { title, excerpt, heroImage, heroAlt, readingTime } = guide.data;
 </a>
 
 <style>
-  .guide-card :global(img) {
+  .photo {
+    overflow: hidden;
+  }
+
+  .photo :global(img) {
     width: 100%;
     object-fit: cover;
   }

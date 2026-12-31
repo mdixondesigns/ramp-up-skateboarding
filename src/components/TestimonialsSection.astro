@@ -30,7 +30,7 @@ const googleReviewsUrl =
       showReviewsLink && (
         <p class="reviews-link-wrap">
           <a
-            class="reviews-link"
+            class="reviews-link tips"
             href={googleReviewsUrl}
             target="_blank"
             rel="noopener noreferrer"
@@ -52,7 +52,7 @@ const googleReviewsUrl =
 <style>
   .testimonials {
     position: relative;
-    background: var(--ink-deep);
+    background: var(--ink);
     padding-block: var(--section-y);
     overflow: hidden;
   }
@@ -90,11 +90,8 @@ const googleReviewsUrl =
     padding: 15px 32px;
     font-weight: 700;
     font-size: 17px;
-    transition: transform var(--dur) var(--ease);
-  }
-
-  .reviews-link:hover {
-    transform: translateY(-2px);
+    --tip: -1.2deg;
+    --tip-shadow: var(--yellow);
   }
 
   .stars {

@@ -9,6 +9,7 @@ up. `AGENTS.md` in the repo root has the routing table.
 | File | Covers |
 | :--- | :--- |
 | `brand-voice.md` | How everything should sound. Read before writing any copy. |
+| `brand-guide.md` | How everything should look: logo, color, type, shapes, photos. |
 | `business.md` | Legal shape, who's who, service area, revenue model, partners, values. |
 | `history.md` | Origin story and growth numbers, for the About pages. |
 | `programs.md` | The level ladder, how kids progress, site structure for Programs. |

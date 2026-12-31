@@ -91,7 +91,7 @@ const {
     }
     <input type="hidden" name="ml-submit" value="1" />
     <input type="hidden" name="anticsrf" value="true" />
-    <button type="submit">{buttonLabel}</button>
+    <button type="submit" class="button button--ink">{buttonLabel}</button>
   </form>
 
   <p class="success" data-signup-success hidden role="status">
@@ -151,20 +151,13 @@ const {
   }
 
   .signup button {
-    font-family: var(--font-body);
-    font-weight: 700;
     font-size: 17px;
     padding: 19px 34px;
-    border: none;
-    border-radius: var(--r-pill);
-    background: var(--ink);
-    color: var(--paper);
-    cursor: pointer;
-    transition: background var(--dur) var(--ease);
   }
 
-  .signup button:hover {
-    background: #413b38;
+  /* A wide button needs less tilt to look the same. */
+  .signup--stacked button {
+    --tip: -1.2deg;
   }
 
   .success,

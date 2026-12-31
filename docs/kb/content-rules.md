@@ -47,6 +47,8 @@ believed it showed up without a helmet.
   `/lancaster/programs/foundations` and `/lancaster/programs/intermediate` (evergreen).
 - **Exact price per listing**, never a general range.
 - **Service area is the Lancaster, PA area only** for now.
+- When you mention where we are, say "Learn anywhere. Classes in the Lancaster,
+  PA area." [proposed]
 - **Do not promise all six Foundations days on a 4-week program.** The first
   three are fixed, the fourth varies by cohort.
 - **The readiness rubric is approved for publication.**

@@ -338,12 +338,13 @@ the rest of the site. Always use it.
 |---|---|
 | `container` | Centers content, max 1280px, correct side padding |
 | `section` | Standard vertical padding (84px, less on phones) |
-| `section--alt` | Puts the section on the warm off-white background |
 | `inset` | For full-width rounded blocks that sit in from the page edge |
 | `grid grid--2` / `grid--3` / `grid--4` | Card grids, collapsing to fewer columns on small screens |
 | `grid cols-2` / `cols-3` | The same, for wireframe pages |
 | `card` | White rounded card with the house shadow |
-| `eyebrow` | Small uppercase label above a heading |
+| `card card--link` | A card with one link in it. The whole card clicks. |
+| `zooms` | Goes on a photo's frame. The photo zooms a little when you point at it. |
+| `prose-links` | Goes on a block of text. Its links get the yellow underline. |
 | `lede` | The larger intro paragraph under an `h1` |
 | `button button--primary` | Yellow pill (the main action) |
 | `button button--ink` | Dark pill |
@@ -476,7 +477,6 @@ Pulls the three quotes marked `featured` in `src/data/testimonials.ts` — see
 
 ```astro
 <StatBand
-  eyebrow="Growth so far"
   heading="From one van to four hundred kids a year"
   stats={[
     { value: "90", label: "skaters served in 2023" },
@@ -491,7 +491,7 @@ Pulls the three quotes marked `featured` in `src/data/testimonials.ts` — see
 |---|---|---|
 | `stats` | **yes** | Each needs `value` and `label`. Optional `color` overrides the accent bar. |
 | `tone` | no | `"dark"` (default) or `"light"` |
-| `eyebrow`, `heading`, `body` | no | Leave all three off for numbers alone |
+| `heading`, `body` | no | Leave both off for numbers alone |
 | `note` | no | Small print underneath |
 
 Use `dark` when the numbers are the point of the page; `light` when they support
@@ -517,15 +517,13 @@ import photoOne from "../assets/photos/rootdown-37.jpg";
       cta: { label: "See a clinic", href: "/lancaster/programs/free-clinics" },
     },
   ]}
-  background="alt"
 />
 ```
 
 | Property | Required | Notes |
 |---|---|---|
 | `rows` | **yes** | Each needs `title`, `body`, `image`, `imageAlt`. Optional `cta` and `color`. |
-| `heading`, `sub`, `eyebrow` | no | |
-| `background` | no | `"paper"` (default) or `"alt"` |
+| `heading`, `sub` | no | |
 
 Photos alternate sides automatically. **The image must be imported at the top of
 the file** — see [Images](#11-images). Landscape photos work best. Three or four
@@ -543,7 +541,6 @@ rows is the sweet spot; more than five gets long.
   ]}
   openFirst
   single
-  background="alt"
 />
 ```
 
@@ -552,8 +549,7 @@ rows is the sweet spot; more than five gets long.
 | `items` | **yes** | Each needs `question` and `answer` |
 | `openFirst` | no | Opens the first row so the pattern is obvious |
 | `single` | no | Opening one closes the others |
-| `heading`, `sub`, `eyebrow` | no | |
-| `background` | no | `"paper"` or `"alt"` |
+| `heading`, `sub` | no | |
 
 **When not to use it:** the Parent Resources FAQ is deliberately an always-open
 grid, because parents scan rather than read. Reach for the accordion when the
@@ -567,7 +563,6 @@ list of short answers.
 <VideoFeature
   videoId="eaulmma259M"
   videoTitle="Buzz About Ramp Up Skateboarding"
-  eyebrow="Listen in"
   heading="Hear Coach Mike on the Buzz About Podcast"
   body="Take a deep dive into Ramp Up."
   cta={{ label: "More about us", href: "/about" }}
@@ -579,7 +574,7 @@ list of short answers.
 | `videoId` | **yes** | Just the id, not the whole URL — see below |
 | `videoTitle` | **yes** | Used for screen readers and the player |
 | `heading` | **yes** | |
-| `eyebrow`, `body`, `cta` | no | |
+| `body`, `cta` | no | |
 | `mediaSide` | no | `"right"` (default) or `"left"` |
 | `posterUrl` | no | Overrides the thumbnail |
 
@@ -604,7 +599,6 @@ No properties. Edit the logos in `src/data/partners.ts`.
 
 ```astro
 <ContributionDonut
-  eyebrow="Beyond the board"
   heading="Every dollar goes back into skateboarding"
   body="We are a customer of the scene we serve."
   items={[
@@ -623,9 +617,8 @@ No properties. Edit the logos in `src/data/partners.ts`.
 | `items` | **yes** | **Maximum four.** Each needs `label` and `amount`; `note` is one optional line of context. |
 | `amount` | **yes** | A plain number — `28500`, not `"$28,500"`. The dollar formatting and the percentages are worked out for you. |
 | `centerLabel` | no | Sits under the total in the middle of the ring |
-| `eyebrow`, `heading`, `body`, `note` | no | |
+| `heading`, `body`, `note` | no | |
 | `id` | no | Anchor, so another page can link straight to this section |
-| `background` | no | `"alt"` (default) or `"paper"` |
 
 Hovering a slice — or tabbing to a legend row — shows that category's amount in
 the middle of the ring. Clicking pins it so it stays while you read; clicking
@@ -755,7 +748,8 @@ These are for **inside a guide article**, not for pages. See
 
 You'll rarely place these yourself, but they're what makes the site look like
 itself: `PlyStripe` (the wood-layer edge), `WheelDot` (the skate-wheel ring),
-`CardCap` (the textured band on a card's top edge), `PatternOverlay` (the
+`CardCap` (the thin textured band on a card's top edge, with a circle for a
+`number` or an `icon`), `PatternOverlay` (the
 skatepark pattern on dark blocks), `Avatar` (the hand-drawn portraits). All on
 `/dev/motifs`.
 
@@ -768,7 +762,6 @@ For a normal content page, use a bare `<section>` and write HTML:
 ```astro
 <section>
   <div class="container">
-    <p class="eyebrow">About &rsaquo; Our Philosophy</p>
     <h1>Our Mission</h1>
     <p class="lede">
       To build confident, resilient kids by providing a welcoming entry point
@@ -799,12 +792,13 @@ reading width (68 characters), and the yellow underline on inline links.
 ### The copy pattern each page follows
 
 ```
-eyebrow  →  Breadcrumb-ish label: "Programs › Free Clinics"
 h1       →  One per page, the page's actual title
 lede     →  One or two sentences, larger type
 h2       →  Section headings
 p        →  Body copy
 ```
+
+Don't put a small label above a heading. The heading does the job alone.
 
 ### Typographic characters
 
@@ -816,7 +810,6 @@ Use the proper characters — the design assumes them:
 | `&ndash;` | – | Number ranges: ages 5&ndash;14 |
 | `&rsquo;` | ' | Apostrophes: don&rsquo;t |
 | `&ldquo;` `&rdquo;` | " " | Quotation marks |
-| `&rsaquo;` | › | Eyebrow breadcrumbs |
 | `&rarr;` | → | Arrows on links |
 
 You can also paste the real characters directly — both work. Be consistent within
@@ -839,7 +832,6 @@ import EmailSignupBand from "../../../components/EmailSignupBand.astro";
 >
   <section>
     <div class="container">
-      <p class="eyebrow">Programs &rsaquo; Summer Camp</p>
       <h1>Five mornings, one skatepark.</h1>
       <p class="lede">The intro sentence.</p>
     </div>
@@ -930,7 +922,7 @@ so it scales properly instead of dropping in the raw tag:
   .embed-frame {
     position: relative;
     aspect-ratio: 16 / 9;      /* 4 / 3 for maps, or set a fixed height */
-    border-radius: var(--r-card);
+    border-radius: var(--r-box);
     overflow: hidden;
   }
 

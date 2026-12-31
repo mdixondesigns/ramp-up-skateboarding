@@ -62,6 +62,18 @@ Answered in `business.md` under "Where this is going."
 All answered, in `team.md`. Both "[Answer]" placeholders on
 `/get-involved/coach-with-us` now have real answers waiting.
 
+## Brand
+
+- **Christine to write some sample copy,** so the voice can be rebuilt from it.
+  See the note at the top of `brand-voice.md`.
+- A new headline for `/lancaster/`, to replace "Never touched a board? Perfect."
+- When to use the ply stripe and when not to. Christine is sorting out the rules.
+  The website keeps its stripes until then.
+- Which options to use from the brand book: shirts, boards, and photo treatments
+- Which shape goes with each color
+- The smallest logo size in print, checked by a printer
+- Print colors
+
 ## Site assets
 
 - Real Instagram and Facebook URLs

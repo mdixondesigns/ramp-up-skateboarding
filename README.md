@@ -10,7 +10,10 @@ the menus, lay out a page, use every component, add guides and community updates
 and drop in the Sawyer and MailerLite embeds. Written for someone who knows HTML
 but has never used Astro.
 
-[`docs/design-system.md`](docs/design-system.md) is the original design handoff:
+[`docs/kb/brand-guide.md`](docs/kb/brand-guide.md) has the current visual rules:
+logo, color, type, shapes, and photos.
+
+[`docs/design-system.md`](docs/design-system.md) is the original design handoff, kept as history:
 color and type tokens, the signature motifs, and the intent behind each page.
 
 ## Running it locally

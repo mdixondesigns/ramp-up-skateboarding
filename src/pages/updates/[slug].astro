@@ -32,13 +32,12 @@ const publishedLabel = update.data.publishedAt.toLocaleDateString("en-US", {
 <BaseLayout title={update.data.title} description={update.data.excerpt}>
   <section class="section">
     <div class="container post">
-      <p class="eyebrow">
-        Community Update &middot;
+      <h1>{update.data.title}</h1>
+      <p class="date">
         <time datetime={update.data.publishedAt.toISOString()}>{publishedLabel}</time>
       </p>
-      <h1>{update.data.title}</h1>
 
-      <div class="post-body">
+      <div class="post-body prose-links">
         <Content />
       </div>
 
@@ -60,7 +59,12 @@ const publishedLabel = update.data.publishedAt.toLocaleDateString("en-US", {
 
   .post h1 {
     font-size: var(--step-h2-section);
-    margin: 0 0 28px;
+    margin: 0 0 12px;
+  }
+
+  .date {
+    color: var(--ink-55);
+    margin: 0 0 36px;
   }
 
   .post-body :global(p) {
@@ -73,12 +77,6 @@ const publishedLabel = update.data.publishedAt.toLocaleDateString("en-US", {
     font-weight: 800;
     font-size: var(--step-h2-sub);
     margin: 44px 0 16px;
-  }
-
-  /* Prose links only. A button in an update body must keep its own shape. */
-  .post-body :global(a:not(.button)) {
-    font-weight: 700;
-    border-bottom: 3px solid var(--yellow);
   }
 
   .back {
